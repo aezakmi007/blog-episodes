@@ -4156,7 +4156,7 @@ const episode7ContentBlocks: ContentBlock[] = [
     type: 'formula',
     order: 7,
     title: "Shyam's Blackboard: Squared Error Cost Function",
-    formula: 'J({theta}_0, {theta}_1) = \\frac{1}{2m} \\sum_{i=1}^{m} (h_{\\theta}(x^{(i)}) - y^{(i)})^2',
+    formula: '{J}({θ}_0, {θ}_1) = (1 / 2{m}) · Σ ({h}_{θ}({x}^(i)) − {y}^(i))^2',
     variables: [
       { symbol: 'J(theta_0, theta_1)', meaning: 'Cost function — poori line kitni galat hai uska ek number' },
       { symbol: 'm', meaning: 'Total data points ki ginti (number of training examples)' },
@@ -4330,7 +4330,7 @@ const episode7ContentBlocks: ContentBlock[] = [
     type: 'formula',
     order: 14,
     title: "Shyam's Blackboard: Gradient Descent Update Rule",
-    formula: '{theta}_j := {theta}_j - {alpha} \\frac{\\partial J({theta}_0, {theta}_1)}{\\partial {theta}_j} \\quad (j = 0, 1)',
+    formula: '{θ}_j := {θ}_j − {α} · ∂{J} / ∂{θ}_j   (j = 0, 1)',
     variables: [
       { symbol: 'theta_j', meaning: 'Parameter jo update ho raha hai (theta_0 ya theta_1)' },
       { symbol: 'alpha', meaning: 'Learning Rate — har kadam kitna bada hoga' },
@@ -4473,7 +4473,7 @@ const episode7ContentBlocks: ContentBlock[] = [
     type: 'formula',
     order: 23,
     title: "Shyam's Blackboard: MSE, MAE aur RMSE",
-    formula: '\\text{MSE} = \\frac{1}{m}\\sum_{i=1}^{m}(y_i - \\hat{y}_i)^2 \\quad | \\quad \\text{MAE} = \\frac{1}{m}\\sum_{i=1}^{m}|y_i - \\hat{y}_i| \\quad | \\quad \\text{RMSE} = \\sqrt{\\text{MSE}}',
+    formula: '{MSE} = (1 / {m}) · Σ ({y}_i − {ŷ}_i)^2   |   {MAE} = (1 / {m}) · Σ |{y}_i − {ŷ}_i|   |   {RMSE} = √{MSE}',
     variables: [
       { symbol: 'MSE', meaning: 'Mean Squared Error — galtiyon ke square ka average (unit: lakh^2)' },
       { symbol: 'MAE', meaning: 'Mean Absolute Error — seedhi absolute galti ka average (unit: lakh)' },
@@ -4815,7 +4815,7 @@ const episode7ContentBlocksEn: ContentBlock[] = [
     type: 'formula',
     order: 7,
     title: "Shyam's Blackboard: Squared Error Cost Function",
-    formula: 'J({theta}_0, {theta}_1) = \\frac{1}{2m} \\sum_{i=1}^{m} (h_{\\theta}(x^{(i)}) - y^{(i)})^2',
+    formula: '{J}({θ}_0, {θ}_1) = (1 / 2{m}) · Σ ({h}_{θ}({x}^(i)) − {y}^(i))^2',
     variables: [
       { symbol: 'J(theta_0, theta_1)', meaning: 'Cost function — one number summarizing how wrong the entire line is' },
       { symbol: 'm', meaning: 'Total number of training data points' },
@@ -4989,7 +4989,7 @@ const episode7ContentBlocksEn: ContentBlock[] = [
     type: 'formula',
     order: 14,
     title: "Shyam's Blackboard: Gradient Descent Update Rule",
-    formula: '{theta}_j := {theta}_j - {alpha} \\frac{\\partial J({theta}_0, {theta}_1)}{\\partial {theta}_j} \\quad (j = 0, 1)',
+    formula: '{θ}_j := {θ}_j − {α} · ∂{J} / ∂{θ}_j   (j = 0, 1)',
     variables: [
       { symbol: 'theta_j', meaning: 'Parameter being updated (theta_0 or theta_1)' },
       { symbol: 'alpha', meaning: 'Learning Rate — controls how big each step is' },
@@ -5132,7 +5132,7 @@ const episode7ContentBlocksEn: ContentBlock[] = [
     type: 'formula',
     order: 23,
     title: "Shyam's Blackboard: MSE, MAE, and RMSE",
-    formula: '\\text{MSE} = \\frac{1}{m}\\sum_{i=1}^{m}(y_i - \\hat{y}_i)^2 \\quad | \\quad \\text{MAE} = \\frac{1}{m}\\sum_{i=1}^{m}|y_i - \\hat{y}_i| \\quad | \\quad \\text{RMSE} = \\sqrt{\\text{MSE}}',
+    formula: '{MSE} = (1 / {m}) · Σ ({y}_i − {ŷ}_i)^2   |   {MAE} = (1 / {m}) · Σ |{y}_i − {ŷ}_i|   |   {RMSE} = √{MSE}',
     variables: [
       { symbol: 'MSE', meaning: 'Mean Squared Error — average of squared errors (unit: lakh^2)' },
       { symbol: 'MAE', meaning: 'Mean Absolute Error — average of absolute errors (unit: lakh)' },
