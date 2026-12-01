@@ -74,7 +74,9 @@ export async function gradeQuizSubmission(
   const episode = await findPublishedEpisodeBySlug(episodeSlug);
   if (!episode) return fail('Episode not found.');
 
-  const block = episode.contentBlocks.find((b) => b.id === blockId);
+  const block =
+    episode.contentBlocks.find((b) => b.id === blockId) ??
+    episode.contentBlocksEn?.find((b) => b.id === blockId);
   if (!block || block.type !== 'quiz') return fail('Quiz not found.');
 
   const results = block.questions.map((question) => gradeQuestion(question, responses[question.id]));

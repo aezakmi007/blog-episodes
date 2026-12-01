@@ -3991,6 +3991,1327 @@ const episode6ContentBlocks: ContentBlock[] = [
   },
 ];
 
+/**
+ * Episode 7 — "Galti ka Hisaab: Cost Function aur Gradient Descent".
+ * Module 3, Episode 7: Shyam teaches Salim.
+ * Covers Squared Error Cost Function, Global Minimum, Gradient Descent,
+ * Simultaneous Update, Learning Rate (alpha), Convergence, and MSE vs MAE vs RMSE.
+ */
+const episode7ContentBlocks: ContentBlock[] = [
+  {
+    id: 's7-scene-mandir-fog',
+    type: 'scene',
+    order: 0,
+    sessionLabel: 'Sunday Session #07 · Module 3 · Episode 7',
+    sceneTitle: 'Pahadi Mandir Aur Kohre Ka Chakravyuh',
+    location: 'Shehar ke bahar pahadi wala mandir',
+    time: 'Sunday, 7:30 AM',
+    ambientDescription:
+      'Dono dost subah-subah 400 seedhiyan chadh ke upar pahunche hain. Darshan ho gaye, boondi ka prasad kha liya. Aur ab achaanak itna ghana kohra utar aaya hai ki do kadam aage kuch nahi dikhta.',
+    backgroundTheme: 'balcony-morning',
+    transitionStyle: 'fade',
+  },
+  {
+    id: 's7-narration-intro',
+    type: 'narration',
+    order: 1,
+    tone: 'scene-setting',
+    bodyMarkdown:
+      'Pichhle Sunday Salim ne Gupta ji ki "vibe-based" flat pricing ko Linear Regression ki seedhi line se hara diya tha. Lekin jaate-jaate Shyam ne ek teekha sawaal chhoda tha: **"Model ko kaise pata chalta hai ki kaunsi line sabse achhi hai?"** Aaj subah 7:30 baje, kohre se dhaki pahadi par, Shyam us sawaal ka hisaab chukane aaya hai.',
+  },
+  {
+    id: 's7-dialogue-fog-opening',
+    type: 'dialogue',
+    order: 2,
+    lines: [
+      {
+        id: 'e7d1',
+        speaker: 'salim',
+        text: 'Abe Shyam, subah 6 baje uthake 400 seedhiyan chadhwa di. Ab itna kohra hai ki kuch dikh hi nahi raha. Neeche kaise utrenge?',
+        stageDirection: 'thandi hawa mein haath ragadte hue',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e7d2',
+        speaker: 'shyam',
+        text: 'Simple. Aankhein band kar.',
+        emphasis: 'bold',
+        displayOrder: 1,
+      },
+      {
+        id: 'e7d3',
+        speaker: 'salim',
+        text: 'Pagal hai kya? Pehle se kuch nahi dikh raha!',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e7d4',
+        speaker: 'shyam',
+        text: 'Toh farak kya padega? Aankh khuli ho ya band, visibility toh zero hai. Waise aaj teacher kaun hai?',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e7d5',
+        speaker: 'salim',
+        text: 'Tu.',
+        stageDirection: 'lambhi aah bharte hue',
+        emphasis: 'none',
+        displayOrder: 4,
+      },
+      {
+        id: 'e7d6',
+        speaker: 'shyam',
+        text: 'Toh sun. Aaj isi kohre mein neeche utarna seekhenge — aur Gupta ji ki vibe ka asli hisaab bhi lagayenge. Topic hai: Cost Function aur Gradient Descent.',
+        emphasis: 'bold',
+        displayOrder: 5,
+      },
+    ],
+  },
+  {
+    id: 's7-banter-prasad',
+    type: 'banter',
+    order: 3,
+    speaker: 'salim',
+    text: 'Main boondi ke prasad ke lalach mein aaya tha, aur isne subah 7:30 baje pahadi par Calculus ki class laga di.',
+    reactionEmoji: '🌫️',
+  },
+  {
+    id: 's7-divider-cost-function',
+    type: 'divider',
+    order: 4,
+    style: 'chai-cup',
+    label: '1. Cost Function: Galti Ki Keemat',
+  },
+  {
+    id: 's7-dialogue-cost-intro',
+    type: 'dialogue',
+    order: 5,
+    lines: [
+      {
+        id: 'e7d7',
+        speaker: 'shyam',
+        text: 'Pehle pichhle hafte ka sawaal. Tune bola tha "sabse achhi line" chahiye. Achhi kis hisaab se?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e7d8',
+        speaker: 'salim',
+        text: 'Jo sab data points ke sabse kareeb se guzre.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e7d9',
+        speaker: 'shyam',
+        text: 'Kareeb kitna? Naapega kaise?',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e7d10',
+        speaker: 'salim',
+        text: 'Residual se! Asli keemat minus model ka andaaza.',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e7d11',
+        speaker: 'shyam',
+        text: 'Bilkul! Har point ki galti nikaal, sabko mila ke ek single score bana. Us score ko kehte hain Cost Function.',
+        conceptRef: 'cost-function',
+        emphasis: 'bold',
+        displayOrder: 4,
+      },
+      {
+        id: 'e7d12',
+        speaker: 'salim',
+        text: 'Cost matlab keemat? Jaise meri cutting chai ka bill?',
+        emphasis: 'none',
+        displayOrder: 5,
+      },
+      {
+        id: 'e7d13',
+        speaker: 'shyam',
+        text: 'Haan, galti ki keemat. Line jitni kharab, cost utni zyada. Humein wo line chahiye jiski cost sabse kam ho.',
+        emphasis: 'none',
+        displayOrder: 6,
+      },
+    ],
+  },
+  {
+    id: 's7-confusion-residual-sum',
+    type: 'confusion',
+    order: 6,
+    misconception: 'Salim ka idea: "Saare residuals ko seedha jod do — total galti mil jaayegi!"',
+    clarification:
+      'Agar ek point ki galti +5 hai aur doosre ki -5, toh seedha jodne par total 0 aayega! Model dikhega 100% perfect, jabki dono jagah galat hai. Isliye har galti ka square karte hain: minus bhi plus ban jaata hai, aur badi galti ko badi saza milti hai.',
+    relatedConceptRef: 'cost-function',
+  },
+  {
+    id: 's7-formula-cost-function',
+    type: 'formula',
+    order: 7,
+    title: "Shyam's Blackboard: Squared Error Cost Function",
+    formula: 'J({theta}_0, {theta}_1) = \\frac{1}{2m} \\sum_{i=1}^{m} (h_{\\theta}(x^{(i)}) - y^{(i)})^2',
+    variables: [
+      { symbol: 'J(theta_0, theta_1)', meaning: 'Cost function — poori line kitni galat hai uska ek number' },
+      { symbol: 'm', meaning: 'Total data points ki ginti (number of training examples)' },
+      { symbol: 'h_theta(x^(i))', meaning: 'i-th data point ke liye model ka predicted value' },
+      { symbol: 'y^(i)', meaning: 'i-th data point ka asli (actual) value' },
+      { symbol: '1 / (2m)', meaning: 'Average nikalne ke liye 1/m, aur 1/2 isliye taaki derivative lete waqt power wala 2 cancel ho jaaye' },
+    ],
+    stepByStepExplanation: [
+      'Har point i ke liye prediction minus actual nikaalo: (h_theta(x^(i)) - y^(i)).',
+      'Us galti ka square karo taaki negative aur positive galtiyaan ek doosre ko cancel na karein.',
+      'Saare m points ki squared galtiyon ko jodo aur m se divide karke average nikaalo.',
+      '1/2 ka extra factor sirf calculus ko saaf rakhne ke liye hai — minimum ki jagah isse nahi badalti.',
+      'Goal: theta_0 aur theta_1 ki wo values dhoondhna jahan J(theta_0, theta_1) minimum ho.',
+    ],
+    numericalExample:
+      'Agar 2 points par errors +2 aur -2 hon (m = 2): J = (1 / 4) * (2^2 + (-2)^2) = (1 / 4) * 8 = 2.0.',
+    allowCopy: true,
+  },
+  {
+    id: 's7-dialogue-three-lines',
+    type: 'dialogue',
+    order: 8,
+    lines: [
+      {
+        id: 'e7d14',
+        speaker: 'salim',
+        text: 'Formula toh samajh aaya, par ye katori jaisa kaise dikhta hai? Number daal ke dikha.',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e7d15',
+        speaker: 'shyam',
+        text: 'Maan le hamare paas 3 simple points hain: (1, 1), (2, 2), (3, 3). Aur simple rakhne ke liye theta_0 = 0 fix kar dete hain. Ab alag-alag theta_1 try karte hain.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e7d16',
+        speaker: 'salim',
+        text: 'Agar theta_1 = 1 rakhein toh predictions 1, 2, 3 aayenge — bilkul exact match! Cost = 0.',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e7d17',
+        speaker: 'shyam',
+        text: 'Perfect. Ab theta_1 = 0.5 rakha toh predictions 0.5, 1, 1.5 — cost aati hai 0.58. Aur theta_1 = 0 rakha toh predictions 0, 0, 0 — cost seedha 2.33! Aur agar theta_1 = 1.5 rakhein toh wapas 0.58.',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+    ],
+  },
+  {
+    id: 's7-table-cost-bowl',
+    type: 'table',
+    order: 9,
+    caption: 'Teen se zyada slopes try karne par Cost J(theta_1) ki symmetry',
+    columns: ['Slope (theta_1)', 'Predictions for (1,2,3)', 'Cost J(theta_1)', 'Status'],
+    rows: [
+      ['0.0', '0, 0, 0', '2.33', 'Bahut zyada galti'],
+      ['0.5', '0.5, 1.0, 1.5', '0.58', 'Thodi kam galti'],
+      ['1.0', '1.0, 2.0, 3.0', '0.00', 'Global Minimum (Best fit!)'],
+      ['1.5', '1.5, 3.0, 4.5', '0.58', 'Wapas galti badhne lagi'],
+      ['2.0', '2.0, 4.0, 6.0', '2.33', 'Bahut zyada galti'],
+    ],
+    note: 'theta_1 = 1 ke dono taraf cost bilkul symmetric badhti hai — yahi convex katori (bowl) banati hai.',
+  },
+  {
+    id: 's7-chart-cost-bowl',
+    type: 'chart',
+    order: 10,
+    title: 'Cost Function Bowl: J(theta_1) vs theta_1',
+    chartType: 'line',
+    xAxisLabel: 'Slope (theta_1)',
+    yAxisLabel: 'Cost J(theta_1)',
+    dataPoints: [
+      { label: '0.0', values: { theta1: 0.0, cost: 2.33 } },
+      { label: '0.25', values: { theta1: 0.25, cost: 1.31 } },
+      { label: '0.5', values: { theta1: 0.5, cost: 0.58 } },
+      { label: '0.75', values: { theta1: 0.75, cost: 0.15 } },
+      { label: '1.0', values: { theta1: 1.0, cost: 0.0 } },
+      { label: '1.25', values: { theta1: 1.25, cost: 0.15 } },
+      { label: '1.5', values: { theta1: 1.5, cost: 0.58 } },
+      { label: '1.75', values: { theta1: 1.75, cost: 1.31 } },
+      { label: '2.0', values: { theta1: 2.0, cost: 2.33 } },
+    ],
+    caption: 'Dekho! Katori ki sirf ek tali hai (theta_1 = 1, J = 0). Yahi Global Minimum hai.',
+  },
+  {
+    id: 's7-concept-global-minimum',
+    type: 'concept',
+    order: 11,
+    anchorId: 'cost-function',
+    conceptName: 'Cost Function & Global Minimum (Convex Bowl)',
+    simpleDefinition:
+      'Linear Regression ka Squared Error Cost Function hamesha convex hota hai — yaani ek smooth katori jaisa jiski sirf ek tali (Global Minimum) hoti hai.',
+    technicalDefinition:
+      'J(theta) = (1/2m) * sum((h_theta(x^(i)) - y^(i))^2) ek convex quadratic function hai. Squaring se negative aur positive residuals cancel nahi hote aur bade errors ko quadratic penalty milti hai.',
+    realWorldExample:
+      'Deep Learning mein pahad aur ghaatiyaan bahut saari hoti hain (local minima), toh model kahin bhi phans sakta hai. Lekin Linear Regression ek single katori hai: tum kahin se bhi goli chhodo, wo neeche ek hi tali par aake rukegi.',
+    relatedTerms: ['Squared Error', 'Convexity', 'Global Minimum', 'Residual'],
+    bookmarkable: true,
+  },
+  {
+    id: 's7-divider-gradient-descent',
+    type: 'divider',
+    order: 12,
+    style: 'scene-break',
+    label: '2. Gradient Descent: Kohre Mein Pahaad Utarna',
+  },
+  {
+    id: 's7-dialogue-gd-discovery',
+    type: 'dialogue',
+    order: 13,
+    lines: [
+      {
+        id: 'e7d18',
+        speaker: 'shyam',
+        text: 'Ab kohre wale sawal pe wapas aa. Kuch dikh nahi raha. Neeche kaise jaayega?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e7d19',
+        speaker: 'salim',
+        text: 'Pair se zameen tatolunga. Jis taraf dhalaan neeche ja rahi ho, udhar ek chhota kadam rakhunga.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e7d20',
+        speaker: 'shyam',
+        text: 'Phir?',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e7d21',
+        speaker: 'salim',
+        text: 'Phir wahan ruk ke zameen tatolunga, phir ek kadam. Tab tak jab tak zameen bilkul sapaat na ho jaaye.',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e7d22',
+        speaker: 'shyam',
+        text: 'Badhai ho! Tune abhi Gradient Descent khoj liya.',
+        conceptRef: 'gradient-descent',
+        emphasis: 'bold',
+        displayOrder: 4,
+      },
+      {
+        id: 'e7d23',
+        speaker: 'salim',
+        text: 'Bas itna sa? Log iske naam se itna kyun daraate hain?',
+        emphasis: 'none',
+        displayOrder: 5,
+      },
+      {
+        id: 'e7d24',
+        speaker: 'shyam',
+        text: 'Pair se dhalaan mehsoos karna = Gradient (derivative / slope). Neeche ki taraf kadam rakhna = Descent. Bas isi ka naam Gradient Descent hai.',
+        emphasis: 'none',
+        displayOrder: 6,
+      },
+    ],
+  },
+  {
+    id: 's7-formula-gd-update',
+    type: 'formula',
+    order: 14,
+    title: "Shyam's Blackboard: Gradient Descent Update Rule",
+    formula: '{theta}_j := {theta}_j - {alpha} \\frac{\\partial J({theta}_0, {theta}_1)}{\\partial {theta}_j} \\quad (j = 0, 1)',
+    variables: [
+      { symbol: 'theta_j', meaning: 'Parameter jo update ho raha hai (theta_0 ya theta_1)' },
+      { symbol: 'alpha', meaning: 'Learning Rate — har kadam kitna bada hoga' },
+      { symbol: 'dJ / dtheta_j', meaning: 'Gradient — us point par katori ki dhalaan (slope)' },
+    ],
+    stepByStepExplanation: [
+      'theta_0 aur theta_1 ki kisi random starting value se shuru karo (jaise 0, 0).',
+      'Partial derivatives nikaalo: dJ/dtheta_0 = (1/m) * sum(h_theta(x^(i)) - y^(i)), aur dJ/dtheta_1 = (1/m) * sum((h_theta(x^(i)) - y^(i)) * x^(i)).',
+      'Minus sign isliye hai kyunki humein hamesha dhalaan ke ulti taraf (neeche) jaana hai.',
+      'Agar slope positive (+) hai toh theta ghat-ta hai (left jaata hai); agar slope negative (-) hai toh theta - alpha(-) = theta + alpha(+) badhta hai (right jaata hai).',
+      'CRITICAL: theta_0 aur theta_1 dono ko SIMULTANEOUSLY update karo (purani values use karke temp variables mein nikaalo, phir dono ek saath assign karo).',
+    ],
+    allowCopy: true,
+  },
+  {
+    id: 's7-exam-tip-simultaneous',
+    type: 'examTip',
+    order: 15,
+    importance: 'high',
+    tip: 'Interview & Bug Alert (Simultaneous Update): Kabhi bhi theta_0 ko update karke turant nayi theta_0 ko dJ/dtheta_1 ke calculation mein mat daalna! Pehle temp0 aur temp1 dono purani values se compute karo, phir ek saath theta_0 = temp0, theta_1 = temp1 set karo.',
+  },
+  {
+    id: 's7-divider-learning-rate',
+    type: 'divider',
+    order: 16,
+    style: 'chai-cup',
+    label: '3. Learning Rate (alpha): Kadam Ka Size',
+  },
+  {
+    id: 's7-dialogue-learning-rate',
+    type: 'dialogue',
+    order: 17,
+    lines: [
+      {
+        id: 'e7d25',
+        speaker: 'shyam',
+        text: 'Kohra yaad rakh. Agar tu zameen tatolne ke baad bahut bada kadam le — matlab chhalaang maar de — toh kya hoga?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e7d26',
+        speaker: 'salim',
+        text: 'Seedha khaai mein! Ya katori ki doosri deewar par chadh jaunga.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e7d27',
+        speaker: 'shyam',
+        text: 'Bilkul! Tali ke upar se kood ke doosri taraf, aur wahan se aur ooncha. Isse kehte hain Divergence. Kabhi neeche nahi pahunchega.',
+        emphasis: 'bold',
+        displayOrder: 2,
+      },
+      {
+        id: 'e7d28',
+        speaker: 'salim',
+        text: 'Aur agar bahut chhota, cheenti jaisa kadam liya toh?',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e7d29',
+        speaker: 'shyam',
+        text: 'Pahunch toh jaayega, par agle Sunday tak yahin pahadi par khada rahega.',
+        emphasis: 'none',
+        displayOrder: 4,
+      },
+    ],
+  },
+  {
+    id: 's7-table-learning-rates',
+    type: 'table',
+    order: 18,
+    caption: 'Data (1,1), (2,2), (3,3) par theta_1 = 0 se shuru karke teen Learning Rates ka asar',
+    columns: ['Step', 'alpha = 0.01 (Slow)', 'alpha = 0.1 (Just Right)', 'alpha = 1.0 (Diverge!)'],
+    rows: [
+      ['1', '0.047', '0.467', '4.67'],
+      ['2', '0.091', '0.716', '-12.44'],
+      ['3', '0.134', '0.848', '50.30'],
+      ['4', '0.174', '0.919', '-179.75'],
+      ['5', '0.213', '0.957', '663.76'],
+      ['6', '0.249', '0.977', '-2429.13'],
+    ],
+    note: 'Dhyan do: alpha = 0.1 par har step chhota hota ja raha hai (0.467 -> 0.249 -> 0.132...) kyunki tali ke paas dhalaan khud kam ho jaati hai — automatic brake!',
+  },
+  {
+    id: 's7-chart-gd-convergence',
+    type: 'chart',
+    order: 19,
+    title: 'Gradient Descent Convergence (alpha = 0.1): Step-by-Step toward theta_1 = 1.0',
+    chartType: 'line',
+    xAxisLabel: 'Iteration Step',
+    yAxisLabel: 'Slope (theta_1)',
+    dataPoints: [
+      { label: 'Step 0', values: { step: 0, theta1: 0.0 } },
+      { label: 'Step 1', values: { step: 1, theta1: 0.467 } },
+      { label: 'Step 2', values: { step: 2, theta1: 0.716 } },
+      { label: 'Step 3', values: { step: 3, theta1: 0.848 } },
+      { label: 'Step 4', values: { step: 4, theta1: 0.919 } },
+      { label: 'Step 5', values: { step: 5, theta1: 0.957 } },
+      { label: 'Step 6', values: { step: 6, theta1: 0.977 } },
+    ],
+    caption: 'Shuru mein bade kadam, aur jaise-jaise theta_1 = 1.0 ke kareeb aata hai, curve smooth hoke flat hone lagta hai.',
+  },
+  {
+    id: 's7-concept-learning-rate',
+    type: 'concept',
+    order: 20,
+    anchorId: 'gradient-descent',
+    conceptName: 'Learning Rate (alpha) & Convergence',
+    simpleDefinition:
+      'Learning rate (alpha) ek hyperparameter hai jo decide karta hai ki Gradient Descent har step mein kitna aage badhega aur kab rukega.',
+    technicalDefinition:
+      'theta_j := theta_j - alpha * (dJ / dtheta_j). Bahut bada alpha divergence karwata hai, bahut chhota alpha slow convergence. Convergence tab maante hain jab |J_old - J_new| < 0.001 ho.',
+    realWorldExample:
+      'Tali ke paas pahunchne par slope khud 0 ke kareeb aa jaata hai, isliye fixed alpha ke saath bhi kadam apne aap chhote hote jaate hain. Aur Module 2 ki Feature Scaling katori ko gol banati hai taaki GD zig-zag kiye bina seedha tali mein gire!',
+    relatedTerms: ['Hyperparameter', 'Divergence', 'Convergence', 'Feature Scaling'],
+    bookmarkable: true,
+  },
+  {
+    id: 's7-flashback-andha-bhainsa',
+    type: 'flashback',
+    order: 21,
+    dateBadge: 'Bachpan · Gali No. 4',
+    title: 'Andha Bhainsa Aur Naali Wala Global Minimum',
+    entryAnimation: 'page-turn',
+    bodyMarkdown:
+      'Bachpan mein Gali No. 4 mein **Andha Bhainsa** khelte waqt Shyam, Salim ki aankh par patti baandh deta tha.\n\n**Salim:** "Aur main har baar seedha gali ke kone wali naali mein girta tha!"\n\n**Shyam:** "Kyunki tu hamesha dhalaan pe chalta tha."\n\n**Salim:** "Kyunki tu mujhe ulta gradient chillata tha — left, left!"\n\n**Shyam:** "Wo noisy gradient tha. Phir bhi tu har baar usi naali mein pahunchta tha."\n\n**Salim:** *(garv se)* "Kyunki naali mera global minimum hai."',
+  },
+  {
+    id: 's7-divider-metrics',
+    type: 'divider',
+    order: 22,
+    style: 'scene-break',
+    label: '4. MSE vs MAE vs RMSE: Galti Naapne Ke Teen Tareeke',
+  },
+  {
+    id: 's7-formula-metrics',
+    type: 'formula',
+    order: 23,
+    title: "Shyam's Blackboard: MSE, MAE aur RMSE",
+    formula: '\\text{MSE} = \\frac{1}{m}\\sum_{i=1}^{m}(y_i - \\hat{y}_i)^2 \\quad | \\quad \\text{MAE} = \\frac{1}{m}\\sum_{i=1}^{m}|y_i - \\hat{y}_i| \\quad | \\quad \\text{RMSE} = \\sqrt{\\text{MSE}}',
+    variables: [
+      { symbol: 'MSE', meaning: 'Mean Squared Error — galtiyon ke square ka average (unit: lakh^2)' },
+      { symbol: 'MAE', meaning: 'Mean Absolute Error — seedhi absolute galti ka average (unit: lakh)' },
+      { symbol: 'RMSE', meaning: 'Root Mean Squared Error — MSE ka square root, wapas asli unit (lakh) mein' },
+    ],
+    stepByStepExplanation: [
+      'MSE har jagah smooth aur differentiable hai, isliye Gradient Descent se training ke liye default choice hai.',
+      'MAE mein |error| ka graph 0 par V-shape (nukeela kona) banata hai, jahan derivative define nahi hota — GD ko wahan dikkat hoti hai.',
+      'RMSE ka unit wahi hota hai jo target y ka (₹ lakh), isliye business ya client ko samjhana aasaan hota hai.',
+    ],
+    allowCopy: true,
+  },
+  {
+    id: 's7-example-gupta-outlier',
+    type: 'example',
+    order: 24,
+    title: 'Gupta ji ki Vibe ka Residual: Ek Outlier Sab Badal Deta Hai',
+    scenario:
+      'Pichhle hafte ki line (Keemat = 6 + 0.04 * Size) par 5 flats ka error +1, -1, +1, -1, +1 tha. Tab MSE = 1, MAE = 1, RMSE = 1. Ab Gupta ji ka mandir wala flat jodo: line boli ₹50L, Gupta ji bole ₹60L (error = +10 lakh!).',
+    walkthroughMarkdown:
+      '1. **5 flats par:** sum of |errors| = 5 → `MAE = 1.0` | sum of squared errors = 5 → `MSE = 1.0` | `RMSE = 1.0`.\n2. **Gupta ji ka 6th flat (+10 error) jodte hi:** total |errors| = 5 + 10 = 15 → `MAE = 15 / 6 = 2.5` (2.5× badha).\n3. **Squared errors total** = 5 + 10² = 5 + 100 = 105 → `MSE = 105 / 6 = 17.5` (seedha 17.5× badha!).\n4. **RMSE** = √17.5 = `4.18 lakh` (~4.2× badha).',
+    outcome:
+      'Sirf ek outlier ne MSE ko 17.5 guna kar diya kyunki 10 ka square 100 hota hai! Agar data mein outliers hon toh MAE zyada sachchi tasveer dikhata hai.',
+  },
+  {
+    id: 's7-chart-outlier-metrics',
+    type: 'chart',
+    order: 25,
+    title: 'Ek Outlier (Gupta ji ka ₹60L Flat) Ka Asar: MAE vs RMSE vs MSE',
+    chartType: 'bar',
+    xAxisLabel: 'Metric (After adding +10L outlier; Before = 1.0 for all)',
+    yAxisLabel: 'Error Value',
+    dataPoints: [
+      { label: 'MAE (2.5x)', values: { value: 2.5 } },
+      { label: 'RMSE (4.2x)', values: { value: 4.18 } },
+      { label: 'MSE (17.5x)', values: { value: 17.5 } },
+    ],
+    caption: 'Square hone ki wajah se MSE outliers par rocket ki tarah react karta hai.',
+  },
+  {
+    id: 's7-table-metrics-comparison',
+    type: 'table',
+    order: 26,
+    caption: 'Kaunsa Metric Kab Chunein?',
+    columns: ['Metric', 'Pros', 'Cons', 'Best Use Case'],
+    rows: [
+      ['MSE', 'Har jagah differentiable; smooth convex bowl', 'Outliers se bahut prabhavit; unit square (lakh^2)', 'Model training (Gradient Descent)'],
+      ['MAE', 'Outliers se robust; asli unit mein', '0 par nukeela kona (non-differentiable)', 'Outlier-heavy data ki reporting'],
+      ['RMSE', 'Asli unit (₹ lakh) mein; bade errors pakadta hai', 'Outliers se prabhavit hota hai', 'Stakeholders ko error batane ke liye'],
+    ],
+  },
+  {
+    id: 's7-banter-gupta-square',
+    type: 'banter',
+    order: 27,
+    speaker: 'salim',
+    text: 'Toh Gupta ji ki vibe ka residual tha ₹10 lakh... aur MSE mein ban gaya 100. Bhagwan ka aashirwaad, square hoke!',
+    reactionEmoji: '🙏',
+  },
+  {
+    id: 's7-summary-episode-7',
+    type: 'summary',
+    order: 28,
+    title: 'Aaj Shyam Ne Salim Ko Kya Sikhaya?',
+    points: [
+      'Cost Function J(theta) batata hai line kitni galat hai: J = (1 / 2m) * sum(h_theta(x) - y)^2.',
+      'Residuals ka square karte hain taaki + aur - cancel na hon aur badi galti ko badi saza mile.',
+      'Linear regression ki squared error cost convex (katori jaisi) hai — sirf ek Global Minimum hota hai.',
+      'Gradient Descent: dhalaan (gradient) dekho, ulti taraf kadam lo, aur parameters ko simultaneously update karo.',
+      'Learning rate alpha: bahut bada toh diverge, bahut chhota toh slow; sahi alpha par minimum ke paas kadam khud chhote ho jaate hain.',
+      'Convergence tab hota hai jab cost aur parameters badalna band kar dein.',
+      'Training mein MSE default hai (smooth), jabki reporting mein RMSE (asli unit) ya MAE (outlier-robust) use hota hai.',
+    ],
+  },
+  {
+    id: 's7-quiz-chai-break',
+    type: 'quiz',
+    order: 29,
+    title: 'Chai Break Quiz ☕',
+    questions: [
+      {
+        id: 's7q1',
+        questionType: 'short-answer',
+        prompt: 'Data points (1, 2) aur (2, 4) hain (m = 2). Agar theta_0 = 0 aur theta_1 = 1 ho, toh Cost J kitna hoga?',
+        acceptableAnswers: ['1.25', '1.250'],
+        explanation: 'Predictions hain 1 aur 2. Errors: (1 - 2) = -1, (2 - 4) = -2. J = (1 / (2*2)) * ((-1)^2 + (-2)^2) = (1/4) * (1 + 4) = 5/4 = 1.25.',
+      },
+      {
+        id: 's7q2',
+        questionType: 'multiple-choice',
+        prompt: 'Kisi point par gradient dJ/dtheta_1 = -3 hai aur learning rate alpha = 0.1 hai. Update ke baad theta_1 kya karega?',
+        options: [
+          { id: 'a', text: '0.3 se ghatega (decrease)' },
+          { id: 'b', text: '0.3 se badhega (increase)' },
+          { id: 'c', text: 'Wahi rahega (no change)' },
+          { id: 'd', text: 'Zero ho jaayega' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'theta_1 := theta_1 - alpha * (-3) = theta_1 + 0.3. Negative slope ka matlab minimum right side mein hai, isliye theta_1 badhega.',
+      },
+      {
+        id: 's7q3',
+        questionType: 'multiple-choice',
+        prompt: 'Training ke dauraan har iteration par Cost J badhti hi ja rahi hai. Sabse pehle kya check karoge?',
+        options: [
+          { id: 'a', text: 'Data mein aur rows add karna' },
+          { id: 'b', text: 'Learning rate alpha kam karna (shyad GD diverge kar raha hai)' },
+          { id: 'c', text: 'alpha ko 10x bada karna' },
+          { id: 'd', text: 'Intercept ko delete karna' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'Jab cost har step par badhe, toh learning rate bahut bada hai aur Gradient Descent katori ke upar se kood ke diverge kar raha hai.',
+      },
+      {
+        id: 's7q4',
+        questionType: 'multiple-choice',
+        prompt: 'Data mein kuch bade outliers hain, aur model ki performance stakeholders ko batani hai. Kaunsa metric sabse behtar hai?',
+        options: [
+          { id: 'a', text: 'MSE' },
+          { id: 'b', text: 'MAE' },
+          { id: 'c', text: 'R-squared sirf' },
+          { id: 'd', text: 'Squared Residual Sum' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'MAE (Mean Absolute Error) outliers ko square nahi karta isliye unse kam prabhavit hota hai, aur asli unit mein report hota hai.',
+      },
+    ],
+  },
+  {
+    id: 's7-homework-episode-7',
+    type: 'homework',
+    order: 30,
+    dueLabel: 'Agle Sunday subah tak',
+    difficulty: 'medium',
+    tasks: [
+      'Apne pichhle 5 din ka "kitne baje sone ka plan tha" vs "asal mein kitne baje soye" likho (ghanton mein).',
+      'Har din ka residual nikaalo, aur unka MAE aur MSE calculate karo.',
+      'Comments mein batao: tumhara biggest residual kis din tha, aur MSE ne us ek raat ko kitni saza di! 😄',
+    ],
+  },
+  {
+    id: 's7-dialogue-teaser',
+    type: 'dialogue',
+    order: 31,
+    lines: [
+      { id: 'e7d30', speaker: 'salim', text: 'Agli baar meri class. Kohra bhi chhant gaya, ab neeche chalte hain.', emphasis: 'none', displayOrder: 0 },
+      { id: 'e7d31', speaker: 'shyam', text: 'Kya padhayega?', emphasis: 'none', displayOrder: 1 },
+      {
+        id: 'e7d32',
+        speaker: 'salim',
+        text: 'Aaj tune har kadam lene se pehle saare m points ko dekha. Par agar data mein 1 crore points hon? Har ek kadam ke liye 1 crore baar hisaab lagayega?',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      { id: 'e7d33', speaker: 'shyam', text: '...Usme toh ek step mein hi shaam ho jaayegi.', emphasis: 'none', displayOrder: 3 },
+      {
+        id: 'e7d34',
+        speaker: 'salim',
+        text: 'Isliye agle Sunday: Gradient Descent ke teen bhai-behen — Batch, Mini-Batch, aur Stochastic. Aur ek aisa formula jo bina pahaad utre seedha tali pe pahuncha de!',
+        emphasis: 'bold',
+        displayOrder: 4,
+      },
+      { id: 'e7d35', speaker: 'shyam', text: 'Bina pahaad utre? Kaise?', emphasis: 'none', displayOrder: 5 },
+      { id: 'e7d36', speaker: 'salim', text: 'Seedha Helicopter (Normal Equation) se.', emphasis: 'none', displayOrder: 6 },
+      { id: 'e7d37', speaker: 'shyam', text: 'Aur mere ₹500?', emphasis: 'none', displayOrder: 7 },
+      { id: 'e7d38', speaker: 'salim', text: 'Unka gradient zero hai, bhai. Hilenge hi nahi.', emphasis: 'none', displayOrder: 8 },
+    ],
+  },
+  {
+    id: 's7-teaser-next-episode',
+    type: 'teaser',
+    order: 32,
+    nextEpisodeTitle: 'Pahaad Utarne ke Teen Tareeke, aur Ek Helicopter',
+    nextEpisodeSlug: toSlug('Pahaad Utarne Ke Teen Tareeke Aur Ek Helicopter'),
+    teaserText:
+      'Agle Sunday: Batch, Mini-Batch aur Stochastic Gradient Descent — aur Normal Equation ka seedha helicopter shortcut!',
+  },
+];
+
+/**
+ * Episode 7 (English version) — "Counting the Mistakes: Cost Function & Gradient Descent".
+ */
+const episode7ContentBlocksEn: ContentBlock[] = [
+  {
+    id: 's7-en-scene-mandir-fog',
+    type: 'scene',
+    order: 0,
+    sessionLabel: 'Sunday Session #07 · Module 3 · Episode 7',
+    sceneTitle: 'Hilltop Temple & The Fog Maze',
+    location: 'Hilltop temple on the outskirts of town',
+    time: 'Sunday, 7:30 AM',
+    ambientDescription:
+      'Both friends climbed 400 steps early in the morning. Prayers are done, sweet prasad is eaten — and suddenly a thick blanket of fog rolls in so dense you cannot see two steps ahead.',
+    backgroundTheme: 'balcony-morning',
+    transitionStyle: 'fade',
+  },
+  {
+    id: 's7-en-narration-intro',
+    type: 'narration',
+    order: 1,
+    tone: 'scene-setting',
+    bodyMarkdown:
+      'Last Sunday, Salim defeated Gupta ji\'s "vibe-based" apartment pricing with a straight line of Linear Regression. Before leaving, Shyam dropped a sharp question: **"How does the model actually know which line is the best one?"** This Sunday at 7:30 AM, on a fog-covered hilltop, Shyam is here to settle that debt.',
+  },
+  {
+    id: 's7-en-dialogue-fog-opening',
+    type: 'dialogue',
+    order: 2,
+    lines: [
+      {
+        id: 'e7d1-en',
+        speaker: 'salim',
+        text: 'Dude Shyam, you dragged me up 400 stairs at 6 AM. Now the fog is so thick we cannot see a thing. How are we getting down?',
+        stageDirection: 'rubbing his hands in the chilly breeze',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e7d2-en',
+        speaker: 'shyam',
+        text: 'Simple. Close your eyes.',
+        emphasis: 'bold',
+        displayOrder: 1,
+      },
+      {
+        id: 'e7d3-en',
+        speaker: 'salim',
+        text: 'Have you lost it? I already cannot see anything!',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e7d4-en',
+        speaker: 'shyam',
+        text: 'Then what difference does it make? Eyes open or shut, visibility is zero. By the way, who is the teacher today?',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e7d5-en',
+        speaker: 'salim',
+        text: 'You.',
+        stageDirection: 'letting out a long sigh',
+        emphasis: 'none',
+        displayOrder: 4,
+      },
+      {
+        id: 'e7d6-en',
+        speaker: 'shyam',
+        text: 'Then listen up. Today we learn how to walk down a mountain in complete fog — and settle the score on Gupta ji\'s "vibe." Topic: Cost Function and Gradient Descent.',
+        emphasis: 'bold',
+        displayOrder: 5,
+      },
+    ],
+  },
+  {
+    id: 's7-en-banter-prasad',
+    type: 'banter',
+    order: 3,
+    speaker: 'salim',
+    text: 'I came here for free temple prasad, and he turned a 7:30 AM hilltop into a Calculus lecture.',
+    reactionEmoji: '🌫️',
+  },
+  {
+    id: 's7-en-divider-cost-function',
+    type: 'divider',
+    order: 4,
+    style: 'chai-cup',
+    label: '1. Cost Function: The Price of Being Wrong',
+  },
+  {
+    id: 's7-en-dialogue-cost-intro',
+    type: 'dialogue',
+    order: 5,
+    lines: [
+      {
+        id: 'e7d7-en',
+        speaker: 'shyam',
+        text: 'First, last week\'s question. You said we want "the best line." Best by what measure?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e7d8-en',
+        speaker: 'salim',
+        text: 'The one that passes closest to all the data points.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e7d9-en',
+        speaker: 'shyam',
+        text: 'How close? How do you measure it?',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e7d10-en',
+        speaker: 'salim',
+        text: 'Using residuals! Actual price minus predicted price.',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e7d11-en',
+        speaker: 'shyam',
+        text: 'Exactly. Compute the error for every point and combine them into one single score. That score is the Cost Function.',
+        conceptRef: 'cost-function-en',
+        emphasis: 'bold',
+        displayOrder: 4,
+      },
+      {
+        id: 'e7d12-en',
+        speaker: 'salim',
+        text: 'Cost like a price tag? Like my cutting chai bill?',
+        emphasis: 'none',
+        displayOrder: 5,
+      },
+      {
+        id: 'e7d13-en',
+        speaker: 'shyam',
+        text: 'Yes, the price of mistakes. Worse the line, higher the cost. We want the line with the lowest possible cost.',
+        emphasis: 'none',
+        displayOrder: 6,
+      },
+    ],
+  },
+  {
+    id: 's7-en-confusion-residual-sum',
+    type: 'confusion',
+    order: 6,
+    misconception: 'Salim\'s idea: "Just add up all the residuals directly — that gives the total error!"',
+    clarification:
+      'If one point has an error of +5 and another has -5, adding them gives 0! The line would look 100% perfect even though it is wrong on both points. That is why we square every error: negatives become positive, and large errors get punished much more heavily.',
+    relatedConceptRef: 'cost-function-en',
+  },
+  {
+    id: 's7-en-formula-cost-function',
+    type: 'formula',
+    order: 7,
+    title: "Shyam's Blackboard: Squared Error Cost Function",
+    formula: 'J({theta}_0, {theta}_1) = \\frac{1}{2m} \\sum_{i=1}^{m} (h_{\\theta}(x^{(i)}) - y^{(i)})^2',
+    variables: [
+      { symbol: 'J(theta_0, theta_1)', meaning: 'Cost function — one number summarizing how wrong the entire line is' },
+      { symbol: 'm', meaning: 'Total number of training data points' },
+      { symbol: 'h_theta(x^(i))', meaning: 'Model\'s predicted value for the i-th data point' },
+      { symbol: 'y^(i)', meaning: 'Actual (true) value for the i-th data point' },
+      { symbol: '1 / (2m)', meaning: '1/m averages the error; the extra 1/2 cancels the exponent 2 when taking derivatives' },
+    ],
+    stepByStepExplanation: [
+      'For each point i, compute prediction minus actual: (h_theta(x^(i)) - y^(i)).',
+      'Square that error so positive and negative mistakes never cancel each other out.',
+      'Sum the squared errors across all m points and divide by m to get the average.',
+      'The extra 1/2 is purely for cleaner calculus — it does not change where the minimum is.',
+      'Goal: find the values of theta_0 and theta_1 that minimize J(theta_0, theta_1).',
+    ],
+    numericalExample:
+      'If 2 points have errors +2 and -2 (m = 2): J = (1 / 4) * (2^2 + (-2)^2) = (1 / 4) * 8 = 2.0.',
+    allowCopy: true,
+  },
+  {
+    id: 's7-en-dialogue-three-lines',
+    type: 'dialogue',
+    order: 8,
+    lines: [
+      {
+        id: 'e7d14-en',
+        speaker: 'salim',
+        text: 'The formula makes sense, but how does it form a bowl? Plug in some real numbers.',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e7d15-en',
+        speaker: 'shyam',
+        text: 'Suppose we have 3 simple points: (1, 1), (2, 2), (3, 3). To keep it simple, fix theta_0 = 0 and test different values of theta_1.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e7d16-en',
+        speaker: 'salim',
+        text: 'If theta_1 = 1, predictions are 1, 2, 3 — an exact match! Cost = 0.',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e7d17-en',
+        speaker: 'shyam',
+        text: 'Spot on. With theta_1 = 0.5, predictions are 0.5, 1, 1.5 — cost is 0.58. With theta_1 = 0, predictions are 0, 0, 0 — cost jumps to 2.33! And at theta_1 = 1.5, it rises back to 0.58.',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+    ],
+  },
+  {
+    id: 's7-en-table-cost-bowl',
+    type: 'table',
+    order: 9,
+    caption: 'Symmetry of Cost J(theta_1) across different slopes',
+    columns: ['Slope (theta_1)', 'Predictions for (1,2,3)', 'Cost J(theta_1)', 'Status'],
+    rows: [
+      ['0.0', '0, 0, 0', '2.33', 'Very high error'],
+      ['0.5', '0.5, 1.0, 1.5', '0.58', 'Moderate error'],
+      ['1.0', '1.0, 2.0, 3.0', '0.00', 'Global Minimum (Best fit!)'],
+      ['1.5', '1.5, 3.0, 4.5', '0.58', 'Error rises again'],
+      ['2.0', '2.0, 4.0, 6.0', '2.33', 'Very high error'],
+    ],
+    note: 'Notice how the cost rises symmetrically on both sides of theta_1 = 1 — forming a smooth convex bowl.',
+  },
+  {
+    id: 's7-en-chart-cost-bowl',
+    type: 'chart',
+    order: 10,
+    title: 'Cost Function Bowl: J(theta_1) vs theta_1',
+    chartType: 'line',
+    xAxisLabel: 'Slope (theta_1)',
+    yAxisLabel: 'Cost J(theta_1)',
+    dataPoints: [
+      { label: '0.0', values: { theta1: 0.0, cost: 2.33 } },
+      { label: '0.25', values: { theta1: 0.25, cost: 1.31 } },
+      { label: '0.5', values: { theta1: 0.5, cost: 0.58 } },
+      { label: '0.75', values: { theta1: 0.75, cost: 0.15 } },
+      { label: '1.0', values: { theta1: 1.0, cost: 0.0 } },
+      { label: '1.25', values: { theta1: 1.25, cost: 0.15 } },
+      { label: '1.5', values: { theta1: 1.5, cost: 0.58 } },
+      { label: '1.75', values: { theta1: 1.75, cost: 1.31 } },
+      { label: '2.0', values: { theta1: 2.0, cost: 2.33 } },
+    ],
+    caption: 'Look at that: the bowl has only one bottom (theta_1 = 1, J = 0). That is the Global Minimum.',
+  },
+  {
+    id: 's7-en-concept-global-minimum',
+    type: 'concept',
+    order: 11,
+    anchorId: 'cost-function-en',
+    conceptName: 'Cost Function & Global Minimum (Convex Bowl)',
+    simpleDefinition:
+      'Linear Regression\'s Squared Error Cost Function is always convex — shaped like a smooth bowl with a single lowest point (Global Minimum).',
+    technicalDefinition:
+      'J(theta) = (1/2m) * sum((h_theta(x^(i)) - y^(i))^2) is a convex quadratic function. Squaring ensures positive and negative residuals do not cancel out and penalizes larger errors quadratically.',
+    realWorldExample:
+      'Deep Neural Networks have bumpy landscapes with many hills and valleys (local minima), so models can get stuck. Linear Regression is one smooth bowl: no matter where you drop a marble, it rolls down to the exact same bottom.',
+    relatedTerms: ['Squared Error', 'Convexity', 'Global Minimum', 'Residual'],
+    bookmarkable: true,
+  },
+  {
+    id: 's7-en-divider-gradient-descent',
+    type: 'divider',
+    order: 12,
+    style: 'scene-break',
+    label: '2. Gradient Descent: Descending a Foggy Mountain',
+  },
+  {
+    id: 's7-en-dialogue-gd-discovery',
+    type: 'dialogue',
+    order: 13,
+    lines: [
+      {
+        id: 'e7d18-en',
+        speaker: 'shyam',
+        text: 'Back to the fog problem. You cannot see a thing. How do you get down the hill?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e7d19-en',
+        speaker: 'salim',
+        text: 'I will feel the ground with my foot. Whichever direction slopes downward, I take one small step that way.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e7d20-en',
+        speaker: 'shyam',
+        text: 'And then?',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e7d21-en',
+        speaker: 'salim',
+        text: 'Feel the slope again, take another step. Repeat until the ground feels completely flat.',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e7d22-en',
+        speaker: 'shyam',
+        text: 'Congratulations! You just invented Gradient Descent.',
+        conceptRef: 'gradient-descent-en',
+        emphasis: 'bold',
+        displayOrder: 4,
+      },
+      {
+        id: 'e7d23-en',
+        speaker: 'salim',
+        text: 'That\'s it? Why do people make it sound so intimidating?',
+        emphasis: 'none',
+        displayOrder: 5,
+      },
+      {
+        id: 'e7d24-en',
+        speaker: 'shyam',
+        text: 'Feeling the slope with your foot = Gradient (derivative). Stepping downhill = Descent. Put them together: Gradient Descent.',
+        emphasis: 'none',
+        displayOrder: 6,
+      },
+    ],
+  },
+  {
+    id: 's7-en-formula-gd-update',
+    type: 'formula',
+    order: 14,
+    title: "Shyam's Blackboard: Gradient Descent Update Rule",
+    formula: '{theta}_j := {theta}_j - {alpha} \\frac{\\partial J({theta}_0, {theta}_1)}{\\partial {theta}_j} \\quad (j = 0, 1)',
+    variables: [
+      { symbol: 'theta_j', meaning: 'Parameter being updated (theta_0 or theta_1)' },
+      { symbol: 'alpha', meaning: 'Learning Rate — controls how big each step is' },
+      { symbol: 'dJ / dtheta_j', meaning: 'Gradient — the slope of the cost bowl at that point' },
+    ],
+    stepByStepExplanation: [
+      'Start with random initial values for theta_0 and theta_1 (e.g., 0, 0).',
+      'Compute partial derivatives: dJ/dtheta_0 = (1/m) * sum(h_theta(x^(i)) - y^(i)), and dJ/dtheta_1 = (1/m) * sum((h_theta(x^(i)) - y^(i)) * x^(i)).',
+      'The minus sign ensures we always move opposite to the upward slope (downhill).',
+      'If slope is positive (+), theta decreases (moves left); if slope is negative (-), theta - alpha(-) = theta + alpha(+) increases (moves right).',
+      'CRITICAL: Update theta_0 and theta_1 SIMULTANEOUSLY using their old values (compute temp0 and temp1 first, then assign both).',
+    ],
+    allowCopy: true,
+  },
+  {
+    id: 's7-en-exam-tip-simultaneous',
+    type: 'examTip',
+    order: 15,
+    importance: 'high',
+    tip: 'Interview & Bug Alert (Simultaneous Update): Never update theta_0 first and immediately plug that new theta_0 into the dJ/dtheta_1 calculation! Always compute temp0 and temp1 from the old values first, then update both together.',
+  },
+  {
+    id: 's7-en-divider-learning-rate',
+    type: 'divider',
+    order: 16,
+    style: 'chai-cup',
+    label: '3. Learning Rate (alpha): Step Size Matters',
+  },
+  {
+    id: 's7-en-dialogue-learning-rate',
+    type: 'dialogue',
+    order: 17,
+    lines: [
+      {
+        id: 'e7d25-en',
+        speaker: 'shyam',
+        text: 'Remember the fog. If you feel the slope and take a giant leap instead of a small step, what happens?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e7d26-en',
+        speaker: 'salim',
+        text: 'Straight into a ditch! Or I overshoot right up the opposite wall of the bowl.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e7d27-en',
+        speaker: 'shyam',
+        text: 'Exactly! You jump over the bottom, land higher on the other side, and bounce even higher. That is Divergence — you never reach the minimum.',
+        emphasis: 'bold',
+        displayOrder: 2,
+      },
+      {
+        id: 'e7d28-en',
+        speaker: 'salim',
+        text: 'And if I take tiny, ant-sized steps?',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e7d29-en',
+        speaker: 'shyam',
+        text: 'You will reach the bottom... sometime next Sunday.',
+        emphasis: 'none',
+        displayOrder: 4,
+      },
+    ],
+  },
+  {
+    id: 's7-en-table-learning-rates',
+    type: 'table',
+    order: 18,
+    caption: 'Effect of three Learning Rates starting from theta_1 = 0 on (1,1), (2,2), (3,3)',
+    columns: ['Step', 'alpha = 0.01 (Too Small)', 'alpha = 0.1 (Just Right)', 'alpha = 1.0 (Diverges!)'],
+    rows: [
+      ['1', '0.047', '0.467', '4.67'],
+      ['2', '0.091', '0.716', '-12.44'],
+      ['3', '0.134', '0.848', '50.30'],
+      ['4', '0.174', '0.919', '-179.75'],
+      ['5', '0.213', '0.957', '663.76'],
+      ['6', '0.249', '0.977', '-2429.13'],
+    ],
+    note: 'Notice that with alpha = 0.1, steps naturally shrink (0.467 -> 0.249 -> 0.132...) because the slope flattens near the bottom — built-in braking!',
+  },
+  {
+    id: 's7-en-chart-gd-convergence',
+    type: 'chart',
+    order: 19,
+    title: 'Gradient Descent Convergence (alpha = 0.1): Step-by-Step toward theta_1 = 1.0',
+    chartType: 'line',
+    xAxisLabel: 'Iteration Step',
+    yAxisLabel: 'Slope (theta_1)',
+    dataPoints: [
+      { label: 'Step 0', values: { step: 0, theta1: 0.0 } },
+      { label: 'Step 1', values: { step: 1, theta1: 0.467 } },
+      { label: 'Step 2', values: { step: 2, theta1: 0.716 } },
+      { label: 'Step 3', values: { step: 3, theta1: 0.848 } },
+      { label: 'Step 4', values: { step: 4, theta1: 0.919 } },
+      { label: 'Step 5', values: { step: 5, theta1: 0.957 } },
+      { label: 'Step 6', values: { step: 6, theta1: 0.977 } },
+    ],
+    caption: 'Big strides at first, then smaller and smaller steps as it smoothly flattens out toward theta_1 = 1.0.',
+  },
+  {
+    id: 's7-en-concept-learning-rate',
+    type: 'concept',
+    order: 20,
+    anchorId: 'gradient-descent-en',
+    conceptName: 'Learning Rate (alpha) & Convergence',
+    simpleDefinition:
+      'The learning rate (alpha) is a hyperparameter we choose before training. It controls how big each Gradient Descent step is and how quickly we converge.',
+    technicalDefinition:
+      'theta_j := theta_j - alpha * (dJ / dtheta_j). Too large alpha causes divergence; too small alpha slows convergence. Convergence is reached when |J_old - J_new| < 0.001.',
+    realWorldExample:
+      'Near the bottom, the slope approaches 0, so steps shrink automatically. And remember Feature Scaling from Module 2? Scaled features make the bowl round so Gradient Descent marches straight to the bottom instead of zig-zagging!',
+    relatedTerms: ['Hyperparameter', 'Divergence', 'Convergence', 'Feature Scaling'],
+    bookmarkable: true,
+  },
+  {
+    id: 's7-en-flashback-andha-bhainsa',
+    type: 'flashback',
+    order: 21,
+    dateBadge: 'Childhood · Lane No. 4',
+    title: 'Blindman\'s Buff & The Gutter Global Minimum',
+    entryAnimation: 'page-turn',
+    bodyMarkdown:
+      'Back in Lane No. 4, whenever they played **Blindman\'s Buff**, Shyam used to tie the blindfold on Salim.\n\n**Salim:** "And every single time, I walked straight into the street gutter!"\n\n**Shyam:** "Because you always followed the downward slope."\n\n**Salim:** "Because you kept yelling the wrong gradient — left, left!"\n\n**Shyam:** "That was a noisy gradient. Yet you still ended up in the exact same gutter every time."\n\n**Salim:** *(proudly)* "Because that gutter is my global minimum."',
+  },
+  {
+    id: 's7-en-divider-metrics',
+    type: 'divider',
+    order: 22,
+    style: 'scene-break',
+    label: '4. MSE vs MAE vs RMSE: Three Ways to Measure Error',
+  },
+  {
+    id: 's7-en-formula-metrics',
+    type: 'formula',
+    order: 23,
+    title: "Shyam's Blackboard: MSE, MAE, and RMSE",
+    formula: '\\text{MSE} = \\frac{1}{m}\\sum_{i=1}^{m}(y_i - \\hat{y}_i)^2 \\quad | \\quad \\text{MAE} = \\frac{1}{m}\\sum_{i=1}^{m}|y_i - \\hat{y}_i| \\quad | \\quad \\text{RMSE} = \\sqrt{\\text{MSE}}',
+    variables: [
+      { symbol: 'MSE', meaning: 'Mean Squared Error — average of squared errors (unit: lakh^2)' },
+      { symbol: 'MAE', meaning: 'Mean Absolute Error — average of absolute errors (unit: lakh)' },
+      { symbol: 'RMSE', meaning: 'Root Mean Squared Error — square root of MSE, back in original units (lakh)' },
+    ],
+    stepByStepExplanation: [
+      'MSE is smooth and differentiable everywhere, making it the default choice for Gradient Descent training.',
+      'MAE has a sharp V-shaped corner at 0 where the derivative is undefined — which makes Gradient Descent tricky.',
+      'RMSE shares the exact same unit as target y (₹ lakh), making it intuitive to report to clients or managers.',
+    ],
+    allowCopy: true,
+  },
+  {
+    id: 's7-en-example-gupta-outlier',
+    type: 'example',
+    order: 24,
+    title: 'Gupta ji\'s "Vibe" Residual: One Outlier Changes Everything',
+    scenario:
+      'On last week\'s line (Price = 6 + 0.04 * Size), the 5 flats had errors of +1, -1, +1, -1, +1. So MSE = 1, MAE = 1, RMSE = 1. Now add Gupta ji\'s temple-view flat: the line predicts ₹50L, Gupta ji quotes ₹60L (error = +10 lakh!).',
+    walkthroughMarkdown:
+      '1. **On the 5 flats:** sum of |errors| = 5 → `MAE = 1.0` | sum of squared errors = 5 → `MSE = 1.0` | `RMSE = 1.0`.\n2. **Adding Gupta ji\'s 6th flat (+10 error):** total |errors| = 5 + 10 = 15 → `MAE = 15 / 6 = 2.5` (up 2.5×).\n3. **Total squared errors** = 5 + 10² = 5 + 100 = 105 → `MSE = 105 / 6 = 17.5` (jumps 17.5×!).\n4. **RMSE** = √17.5 = `4.18 lakh` (~4.2× increase).',
+    outcome:
+      'A single outlier multiplied MSE by 17.5x because squaring 10 turns it into 100! When your dataset has outliers, MAE gives a much fairer picture.',
+  },
+  {
+    id: 's7-en-chart-outlier-metrics',
+    type: 'chart',
+    order: 25,
+    title: 'Impact of One Outlier (Gupta ji\'s ₹60L Flat): MAE vs RMSE vs MSE',
+    chartType: 'bar',
+    xAxisLabel: 'Metric (After +10L outlier; Before = 1.0 for all)',
+    yAxisLabel: 'Error Value',
+    dataPoints: [
+      { label: 'MAE (2.5x)', values: { value: 2.5 } },
+      { label: 'RMSE (4.2x)', values: { value: 4.18 } },
+      { label: 'MSE (17.5x)', values: { value: 17.5 } },
+    ],
+    caption: 'Because errors are squared, MSE skyrockets in the presence of outliers.',
+  },
+  {
+    id: 's7-en-table-metrics-comparison',
+    type: 'table',
+    order: 26,
+    caption: 'Which Metric Should You Pick?',
+    columns: ['Metric', 'Pros', 'Cons', 'Best Use Case'],
+    rows: [
+      ['MSE', 'Differentiable everywhere; smooth convex bowl', 'Heavily sensitive to outliers; squared units (lakh^2)', 'Model training (Gradient Descent)'],
+      ['MAE', 'Robust to outliers; original units', 'Sharp corner at 0 (not differentiable)', 'Reporting when data has outliers'],
+      ['RMSE', 'Original units (₹ lakh); flags big errors', 'Sensitive to outliers', 'Communicating error to stakeholders'],
+    ],
+  },
+  {
+    id: 's7-en-banter-gupta-square',
+    type: 'banter',
+    order: 27,
+    speaker: 'salim',
+    text: 'So Gupta ji\'s vibe residual was ₹10 lakh... and in MSE it became 100. God\'s blessings, squared!',
+    reactionEmoji: '🙏',
+  },
+  {
+    id: 's7-en-summary-episode-7',
+    type: 'summary',
+    order: 28,
+    title: 'What Shyam Taught Salim Today',
+    points: [
+      'Cost Function J(theta) measures how wrong a line is: J = (1 / 2m) * sum(h_theta(x) - y)^2.',
+      'We square residuals so + and - errors do not cancel out and big errors are penalized more.',
+      'Linear Regression\'s squared error cost is convex (bowl-shaped): guaranteed to have a single Global Minimum.',
+      'Gradient Descent: check the slope (gradient), step downhill, and update parameters simultaneously.',
+      'Learning rate alpha: too big -> diverges; too small -> slow; right size -> steps shrink naturally near the bottom.',
+      'Convergence occurs when cost and parameters stop changing meaningfully.',
+      'MSE is great for training (smooth), while RMSE (original units) and MAE (outlier-robust) shine for reporting.',
+    ],
+  },
+  {
+    id: 's7-en-quiz-chai-break',
+    type: 'quiz',
+    order: 29,
+    title: 'Chai Break Quiz ☕',
+    questions: [
+      {
+        id: 's7q1-en',
+        questionType: 'short-answer',
+        prompt: 'Given points (1, 2) and (2, 4) (m = 2), if theta_0 = 0 and theta_1 = 1, what is the Cost J?',
+        acceptableAnswers: ['1.25', '1.250'],
+        explanation: 'Predictions are 1 and 2. Errors: (1 - 2) = -1, (2 - 4) = -2. J = (1 / (2*2)) * ((-1)^2 + (-2)^2) = (1/4) * (1 + 4) = 5/4 = 1.25.',
+      },
+      {
+        id: 's7q2-en',
+        questionType: 'multiple-choice',
+        prompt: 'At a certain point, gradient dJ/dtheta_1 = -3 and learning rate alpha = 0.1. What happens to theta_1 after one update?',
+        options: [
+          { id: 'a', text: 'Decreases by 0.3' },
+          { id: 'b', text: 'Increases by 0.3' },
+          { id: 'c', text: 'Stays unchanged' },
+          { id: 'd', text: 'Becomes zero' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'theta_1 := theta_1 - alpha * (-3) = theta_1 + 0.3. A negative slope means the minimum is to the right, so theta_1 increases.',
+      },
+      {
+        id: 's7q3-en',
+        questionType: 'multiple-choice',
+        prompt: 'During training, Cost J keeps increasing at every iteration. What should you check first?',
+        options: [
+          { id: 'a', text: 'Add more rows to the dataset' },
+          { id: 'b', text: 'Decrease the learning rate alpha (GD is likely diverging)' },
+          { id: 'c', text: 'Increase alpha by 10x' },
+          { id: 'd', text: 'Remove the intercept term' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'When cost climbs every step, the learning rate is too large and Gradient Descent is overshooting the bowl and diverging.',
+      },
+      {
+        id: 's7q4-en',
+        questionType: 'multiple-choice',
+        prompt: 'Your dataset has several large outliers, and you need to report model accuracy to stakeholders. Which metric is best?',
+        options: [
+          { id: 'a', text: 'MSE' },
+          { id: 'b', text: 'MAE' },
+          { id: 'c', text: 'R-squared only' },
+          { id: 'd', text: 'Sum of squared residuals' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'MAE (Mean Absolute Error) does not square errors, so it is far less distorted by outliers while staying in the original units.',
+      },
+    ],
+  },
+  {
+    id: 's7-en-homework-episode-7',
+    type: 'homework',
+    order: 30,
+    dueLabel: 'Before next Sunday morning',
+    difficulty: 'medium',
+    tasks: [
+      'Write down your planned bedtime vs. actual bedtime (in hours) for the last 5 days.',
+      'Calculate the residual for each day, then compute both MAE and MSE.',
+      'Drop in the comments: which day had your biggest residual, and how badly did MSE punish that one late night? 😄',
+    ],
+  },
+  {
+    id: 's7-en-dialogue-teaser',
+    type: 'dialogue',
+    order: 31,
+    lines: [
+      { id: 'e7d30-en', speaker: 'salim', text: 'Next week is my turn to teach. The fog has cleared too — let\'s head down.', emphasis: 'none', displayOrder: 0 },
+      { id: 'e7d31-en', speaker: 'shyam', text: 'What are you teaching?', emphasis: 'none', displayOrder: 1 },
+      {
+        id: 'e7d32-en',
+        speaker: 'salim',
+        text: 'Today you scanned all m points before taking a single step. What if there are 10 million points? Will you sum 10 million rows before every single step?',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      { id: 'e7d33-en', speaker: 'shyam', text: '...One step would take until evening.', emphasis: 'none', displayOrder: 3 },
+      {
+        id: 'e7d34-en',
+        speaker: 'salim',
+        text: 'That is why next Sunday we cover Gradient Descent\'s three siblings — Batch, Mini-Batch, and Stochastic. Plus a formula that skips the hike altogether!',
+        emphasis: 'bold',
+        displayOrder: 4,
+      },
+      { id: 'e7d35-en', speaker: 'shyam', text: 'Skips the hike? How?', emphasis: 'none', displayOrder: 5 },
+      { id: 'e7d36-en', speaker: 'salim', text: 'By helicopter — the Normal Equation.', emphasis: 'none', displayOrder: 6 },
+      { id: 'e7d37-en', speaker: 'shyam', text: 'And what about my ₹500?', emphasis: 'none', displayOrder: 7 },
+      { id: 'e7d38-en', speaker: 'salim', text: 'Its gradient is zero, buddy. It is not moving.', emphasis: 'none', displayOrder: 8 },
+    ],
+  },
+  {
+    id: 's7-en-teaser-next-episode',
+    type: 'teaser',
+    order: 32,
+    nextEpisodeTitle: 'Three Ways Down the Mountain, and a Helicopter',
+    nextEpisodeSlug: toSlug('Pahaad Utarne Ke Teen Tareeke Aur Ek Helicopter'),
+    teaserText:
+      'Next Sunday: Batch, Mini-Batch, and Stochastic Gradient Descent — plus the Normal Equation helicopter shortcut!',
+  },
+];
+
 async function seed(): Promise<void> {
   const parsed = contentBlocksSchema.safeParse(contentBlocks);
   if (!parsed.success) {
@@ -4038,6 +5359,20 @@ async function seed(): Promise<void> {
   if (!parsedEpisode6.success) {
     console.error('Episode 6 seed content blocks failed validation:');
     console.error(parsedEpisode6.error.format());
+    process.exit(1);
+  }
+
+  const parsedEpisode7 = contentBlocksSchema.safeParse(episode7ContentBlocks);
+  if (!parsedEpisode7.success) {
+    console.error('Episode 7 seed content blocks failed validation:');
+    console.error(parsedEpisode7.error.format());
+    process.exit(1);
+  }
+
+  const parsedEpisode7En = contentBlocksSchema.safeParse(episode7ContentBlocksEn);
+  if (!parsedEpisode7En.success) {
+    console.error('Episode 7 (English) seed content blocks failed validation:');
+    console.error(parsedEpisode7En.error.format());
     process.exit(1);
   }
 
@@ -4388,6 +5723,58 @@ async function seed(): Promise<void> {
     { upsert: true, returnDocument: 'after' },
   );
 
+  const episode7Slug = toSlug('Galti Ka Hisaab Cost Function Aur Gradient Descent');
+  const readingTime7 = calculateReadingTime(parsedEpisode7.data);
+
+  await db.collection<Omit<EpisodeDocument, '_id'>>(COLLECTIONS.EPISODES).findOneAndUpdate(
+    { slug: episode7Slug },
+    {
+      $set: {
+        seriesId,
+        moduleId: module3Id,
+        seriesSlug,
+        seriesTitle: series.title,
+        moduleSlug: module3Slug,
+        moduleTitle: module3Doc.title,
+        title: 'Galti ka Hisaab: Cost Function aur Gradient Descent',
+        titleEn: 'Counting the Mistakes: Cost Function & Gradient Descent',
+        subtitle:
+          'Sunday Session #07: Kohre mein pahad utarna — Squared Error, Global Minimum, Learning Rate, Convergence aur MSE vs MAE vs RMSE',
+        subtitleEn:
+          'Sunday Session #07: Descending a foggy mountain — Squared Error, Global Minimum, Learning Rate, Convergence, and MSE vs MAE vs RMSE',
+        episodeNumber: 7,
+        teacherCharacter: 'shyam',
+        studentCharacter: 'salim',
+        excerpt:
+          'Pahadi wale mandir par ghane kohre ke beech, Shyam Salim ko sikhata hai ki "sabse achhi line" ka hisaab Cost Function (MSE) aur Gradient Descent se kaise lagate hain.',
+        excerptEn:
+          'Trapped in dense fog at a hilltop temple, Shyam teaches Salim how to find the "best line" using the Squared Error Cost Function and Gradient Descent.',
+        location: 'Shehar ke bahar pahadi wala mandir',
+        // 7:30 AM IST on Sunday 2026-03-22.
+        sessionDate: new Date('2026-03-22T02:00:00.000Z'),
+        readingTime: readingTime7,
+        contentBlocks: parsedEpisode7.data,
+        contentBlocksEn: parsedEpisode7En.data,
+        tags: ['machine-learning', 'cost-function', 'gradient-descent', 'mse', 'linear-models'],
+        concepts: ['cost-function', 'gradient-descent'],
+        status: 'published',
+        publishedAt: new Date('2026-03-22T02:00:00.000Z'),
+        featured: true,
+        seo: {
+          metaTitle: 'Galti ka Hisaab: Cost Function aur Gradient Descent',
+          metaDescription:
+            'Shyam aur Salim samjhate hain Cost Function (MSE), Global Minimum, Gradient Descent, Learning Rate (alpha), Convergence aur MSE vs MAE vs RMSE.',
+          noIndex: false,
+        },
+        createdBy: SEED_ACTOR,
+        updatedBy: SEED_ACTOR,
+      },
+      $setOnInsert: { createdAt: now, revision: 1 },
+      $currentDate: { updatedAt: true },
+    },
+    { upsert: true, returnDocument: 'after' },
+  );
+
   console.warn('Seed complete:');
   console.warn(`  series:    /series/${seriesSlug}`);
   console.warn(`  module 2:  /series/${seriesSlug}/module/${moduleSlug}`);
@@ -4398,6 +5785,7 @@ async function seed(): Promise<void> {
   console.warn(`  episode 4: /episodes/${episode4Slug}`);
   console.warn(`  episode 5: /episodes/${episode5Slug}`);
   console.warn(`  episode 6: /episodes/${episode6Slug}`);
+  console.warn(`  episode 7: /episodes/${episode7Slug}`);
 }
 
 seed()

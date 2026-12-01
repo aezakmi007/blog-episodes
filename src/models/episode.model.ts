@@ -45,16 +45,20 @@ export const episodeInputSchema = z
     seriesId: objectIdStringSchema,
     moduleId: objectIdStringSchema,
     title: z.string().min(1).max(200),
+    titleEn: z.string().min(1).max(200).optional(),
     slug: slugSchema,
     subtitle: z.string().max(240).optional(),
+    subtitleEn: z.string().max(240).optional(),
     episodeNumber: z.number().int().min(1),
     teacherCharacter: characterIdSchema,
     studentCharacter: characterIdSchema,
     excerpt: z.string().min(1).max(400),
+    excerptEn: z.string().min(1).max(400).optional(),
     heroImage: z.string().optional(),
     location: z.string().min(1).max(160),
     sessionDate: z.coerce.date(),
     contentBlocks: contentBlocksSchema,
+    contentBlocksEn: contentBlocksSchema.optional(),
     audio: episodeAudioSchema.optional(),
     tags: z.array(z.string().min(1)).default([]),
     status: contentStatusSchema.default('draft'),
@@ -94,18 +98,22 @@ export interface EpisodeDocument {
   moduleSlug: string;
   moduleTitle: string;
   title: string;
+  titleEn?: string;
   slug: string;
   subtitle?: string;
+  subtitleEn?: string;
   episodeNumber: number;
   teacherCharacter: 'shyam' | 'salim';
   studentCharacter: 'shyam' | 'salim';
   excerpt: string;
+  excerptEn?: string;
   heroImage?: string;
   location: string;
   sessionDate: Date;
   /** Minutes, computed from contentBlocks word count at save time. */
   readingTime: number;
   contentBlocks: z.infer<typeof contentBlocksSchema>;
+  contentBlocksEn?: z.infer<typeof contentBlocksSchema>;
   /** Optional full-episode audio drama — see episodeAudioSchema. */
   audio?: z.infer<typeof episodeAudioSchema>;
   tags: string[];
