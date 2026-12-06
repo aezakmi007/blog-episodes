@@ -585,6 +585,36 @@ export default function BlockFieldsEditor({
         </Stack>
       );
 
+    case 'simulation':
+      return (
+        <Stack spacing={2}>
+          <TextField
+            label="Simulation title"
+            fullWidth
+            value={block.title}
+            onChange={(e) => onChange({ ...block, title: e.target.value })}
+          />
+          <TextField
+            select
+            label="Simulation preset"
+            fullWidth
+            value={block.preset}
+            onChange={(e) => onChange({ ...block, preset: e.target.value as typeof block.preset })}
+          >
+            <MenuItem value="gradient-descent">Gradient Descent & Cost Bowl</MenuItem>
+            <MenuItem value="outlier-impact">Outlier Impact (MSE vs MAE vs RMSE)</MenuItem>
+          </TextField>
+          <TextField
+            label="Caption"
+            fullWidth
+            multiline
+            minRows={2}
+            value={block.caption ?? ''}
+            onChange={(e) => onChange({ ...block, caption: e.target.value || undefined })}
+          />
+        </Stack>
+      );
+
     case 'divider':
       return (
         <Stack spacing={2}>

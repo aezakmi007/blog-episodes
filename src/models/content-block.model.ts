@@ -348,7 +348,23 @@ export const chartBlockSchema = z.object({
 });
 
 // ---------------------------------------------------------------------------
-// 19. Divider / scene transition
+// 19. Interactive Simulation (bounded client-side sandbox)
+// ---------------------------------------------------------------------------
+export const simulationBlockSchema = z.object({
+  ...blockBase,
+  type: z.literal('simulation'),
+  preset: z.enum(['gradient-descent', 'outlier-impact']),
+  title: z.string().min(1).max(200),
+  caption: z.string().max(400).optional(),
+  /** Initial parameter defaults & hard upper bounds to protect CPU/memory */
+  defaultLearningRate: z.number().min(0.001).max(1.5).optional(),
+  defaultInitialTheta1: z.number().min(-3).max(4).optional(),
+  maxSteps: z.number().int().min(5).max(100).optional(),
+  defaultOutlierPrice: z.number().min(30).max(150).optional(),
+});
+
+// ---------------------------------------------------------------------------
+// 20. Divider / scene transition
 // ---------------------------------------------------------------------------
 export const dividerBlockSchema = z.object({
   ...blockBase,
@@ -379,6 +395,7 @@ export const contentBlockSchema = z.discriminatedUnion('type', [
   summaryBlockSchema,
   teaserBlockSchema,
   chartBlockSchema,
+  simulationBlockSchema,
   dividerBlockSchema,
 ]);
 

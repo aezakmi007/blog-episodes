@@ -40,6 +40,8 @@ function wordCountForBlock(block: ContentBlock): number {
       return count(block.caption);
     case 'chart':
       return count(block.title) + count(block.caption);
+    case 'simulation':
+      return count(block.title) + count(block.caption);
     case 'banter':
       return count(block.text);
     case 'confusion':

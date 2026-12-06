@@ -158,3 +158,35 @@ describe('slug utilities', () => {
     expect(result).toBe('fresh-title');
   });
 });
+
+describe('simulation block validation', () => {
+  it('accepts a valid bounded simulation block', () => {
+    const result = parseContentBlocks([
+      {
+        id: 'sim-1',
+        type: 'simulation',
+        order: 0,
+        preset: 'gradient-descent',
+        title: 'Gradient Descent Lab',
+        defaultLearningRate: 0.1,
+        defaultInitialTheta1: 0,
+        maxSteps: 40,
+      },
+    ]);
+    expect(result.success).toBe(true);
+  });
+
+  it('rejects maxSteps above upper bound (100)', () => {
+    const result = parseContentBlocks([
+      {
+        id: 'sim-2',
+        type: 'simulation',
+        order: 0,
+        preset: 'gradient-descent',
+        title: 'Too Many Steps',
+        maxSteps: 5000,
+      },
+    ]);
+    expect(result.success).toBe(false);
+  });
+});

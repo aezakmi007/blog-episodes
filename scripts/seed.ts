@@ -4437,6 +4437,18 @@ const episode7ContentBlocks: ContentBlock[] = [
     caption: 'Shuru mein bade kadam, aur jaise-jaise theta_1 = 1.0 ke kareeb aata hai, curve smooth hoke flat hone lagta hai.',
   },
   {
+    id: 's7-sim-gradient-descent',
+    type: 'simulation',
+    order: 19,
+    preset: 'gradient-descent',
+    title: 'Khud Chala Ke Dekho: Kohre Mein Gradient Descent Simulator',
+    defaultLearningRate: 0.1,
+    defaultInitialTheta1: 0,
+    maxSteps: 40,
+    caption:
+      'Play dabao ya α = 1.0 preset select karke dekho kaise Salim katori ki doosri deewar par kood jaata hai!',
+  },
+  {
     id: 's7-concept-learning-rate',
     type: 'concept',
     order: 20,
@@ -4512,6 +4524,16 @@ const episode7ContentBlocks: ContentBlock[] = [
       { label: 'MSE (17.5x)', values: { value: 17.5 } },
     ],
     caption: 'Square hone ki wajah se MSE outliers par rocket ki tarah react karta hai.',
+  },
+  {
+    id: 's7-sim-outlier-impact',
+    type: 'simulation',
+    order: 25,
+    preset: 'outlier-impact',
+    title: 'Gupta ji ka Price Slider: Dekho MSE Kaise Rocket Banta Hai',
+    defaultOutlierPrice: 60,
+    caption:
+      'Slider ko ₹50L se ₹100L tak kheench ke dekho — MAE dheere badhta hai, jabki MSE aasmaan chhoo leta hai.',
   },
   {
     id: 's7-table-metrics-comparison',
@@ -5096,6 +5118,18 @@ const episode7ContentBlocksEn: ContentBlock[] = [
     caption: 'Big strides at first, then smaller and smaller steps as it smoothly flattens out toward theta_1 = 1.0.',
   },
   {
+    id: 's7-en-sim-gradient-descent',
+    type: 'simulation',
+    order: 19,
+    preset: 'gradient-descent',
+    title: 'Try It Yourself: Foggy Mountain Gradient Descent Simulator',
+    defaultLearningRate: 0.1,
+    defaultInitialTheta1: 0,
+    maxSteps: 40,
+    caption:
+      'Hit Play or click the α = 1.0 preset to watch the ball overshoot and diverge off the bowl!',
+  },
+  {
     id: 's7-en-concept-learning-rate',
     type: 'concept',
     order: 20,
@@ -5171,6 +5205,16 @@ const episode7ContentBlocksEn: ContentBlock[] = [
       { label: 'MSE (17.5x)', values: { value: 17.5 } },
     ],
     caption: 'Because errors are squared, MSE skyrockets in the presence of outliers.',
+  },
+  {
+    id: 's7-en-sim-outlier-impact',
+    type: 'simulation',
+    order: 25,
+    preset: 'outlier-impact',
+    title: 'Gupta ji\'s Price Slider: Watch MSE Skyrocket',
+    defaultOutlierPrice: 60,
+    caption:
+      'Drag the flat quote from ₹50L to ₹100L — MAE barely budges while MSE explodes quadratically.',
   },
   {
     id: 's7-en-table-metrics-comparison',
