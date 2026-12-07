@@ -573,6 +573,362 @@ function OutlierImpactSimulator({ block }: { block: SimulationBlockData }) {
   );
 }
 
+type GdVariant = 'batch' | 'mini-batch' | 'sgd';
+
+// Deterministic 24-point dataset centered around y = 1 + 1*x
+const VARIANT_DATASET: ReadonlyArray<{ x: number; y: number }> = Array.from(
+  { length: 24 },
+  (_, i) => {
+    const x = -1.2 + (i / 23) * 2.4;
+    const noise = Math.sin(i * 2.3 + 0.7) * 0.42;
+    return { x, y: 1.0 + 1.0 * x + noise };
+  },
+);
+
+function evalBatchCost(t0: number, t1: number): number {
+  let sum = 0;
+  for (const p of VARIANT_DATASET) {
+    const err = t0 + t1 * p.x - p.y;
+    sum += err * err;
+  }
+  return sum / (2 * VARIANT_DATASET.length);
+}
+
+function evalVariantGrad(
+  t0: number,
+  t1: number,
+  variant: GdVariant,
+  stepIdx: number,
+): { g0: number; g1: number } {
+  const m = VARIANT_DATASET.length;
+  if (variant === 'batch') {
+    let s0 = 0;
+    let s1 = 0;
+    for (const p of VARIANT_DATASET) {
+      const err = t0 + t1 * p.x - p.y;
+      s0 += err;
+      s1 += err * p.x;
+    }
+    return { g0: s0 / m, g1: s1 / m };
+  }
+  const batchSize = variant === 'mini-batch' ? 6 : 1;
+  let s0 = 0;
+  let s1 = 0;
+  for (let k = 0; k < batchSize; k++) {
+    // Deterministic pseudo-shuffled index so behavior is reproducible & bounded
+    const idx = ((stepIdx * 7 + k * 5) % m + m) % m;
+    const p = VARIANT_DATASET[idx]!;
+    const err = t0 + t1 * p.x - p.y;
+    s0 += err;
+    s1 += err * p.x;
+  }
+  return { g0: s0 / batchSize, g1: s1 / batchSize };
+}
+
+interface VariantPoint {
+  step: number;
+  t0: number;
+  t1: number;
+  cost: number;
+}
+
+function GdVariantsSimulator({ block }: { block: SimulationBlockData }) {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
+
+  const maxSteps = Math.min(Math.max(block.maxSteps ?? 40, 5), 100);
+  const [variant, setVariant] = React.useState<GdVariant>('mini-batch');
+  const [alpha, setAlpha] = React.useState<number>(
+    Math.min(Math.max(block.defaultLearningRate ?? 0.14, 0.02), 0.35),
+  );
+  const [history, setHistory] = React.useState<VariantPoint[]>(() => [
+    { step: 0, t0: -0.7, t1: -0.4, cost: evalBatchCost(-0.7, -0.4) },
+  ]);
+  const [running, setRunning] = React.useState(false);
+
+  const current = history[history.length - 1]!;
+  const isDone =
+    current.step >= maxSteps ||
+    !Number.isFinite(current.cost) ||
+    Math.abs(current.t0) > 50 ||
+    Math.abs(current.t1) > 50;
+
+  const reset = React.useCallback(() => {
+    setRunning(false);
+    setHistory([{ step: 0, t0: -0.7, t1: -0.4, cost: evalBatchCost(-0.7, -0.4) }]);
+  }, []);
+
+  const stepOnce = React.useCallback(() => {
+    setHistory((prev) => {
+      const last = prev[prev.length - 1]!;
+      if (last.step >= maxSteps || !Number.isFinite(last.cost)) return prev;
+      const { g0, g1 } = evalVariantGrad(last.t0, last.t1, variant, last.step);
+      const nextT0 = last.t0 - alpha * g0;
+      const nextT1 = last.t1 - alpha * g1;
+      const nextCost = evalBatchCost(nextT0, nextT1);
+      return [...prev, { step: last.step + 1, t0: nextT0, t1: nextT1, cost: nextCost }];
+    });
+  }, [alpha, maxSteps, variant]);
+
+  React.useEffect(() => {
+    if (!running || isDone) {
+      if (isDone && running) setRunning(false);
+      return;
+    }
+    const timer = window.setInterval(stepOnce, 220);
+    return () => window.clearInterval(timer);
+  }, [running, isDone, stepOnce]);
+
+  // Contour SVG coordinates: t0 in [-1.2, 2.2], t1 in [-1.2, 2.2]
+  const w = 320;
+  const h = 220;
+  const padL = 36;
+  const padR = 16;
+  const padT = 16;
+  const padB = 30;
+  const cX = (t0: number) =>
+    padL + ((Math.min(Math.max(t0, -1.2), 2.2) - -1.2) / 3.4) * (w - padL - padR);
+  const cY = (t1: number) =>
+    h - padB - ((Math.min(Math.max(t1, -1.2), 2.2) - -1.2) / 3.4) * (h - padT - padB);
+
+  const trailPoints = history
+    .map((p) => `${cX(p.t0).toFixed(1)},${cY(p.t1).toFixed(1)}`)
+    .join(' ');
+
+  // Cost curve coordinates: step in [0, maxSteps], cost in [0, 3.0]
+  const kX = (s: number) => padL + (s / maxSteps) * (w - padL - padR);
+  const kY = (c: number) =>
+    h - padB - (Math.min(Math.max(c, 0), 3.0) / 3.0) * (h - padT - padB);
+  const costTrail = history
+    .map((p) => `${kX(p.step).toFixed(1)},${kY(p.cost).toFixed(1)}`)
+    .join(' ');
+
+  const gridStroke = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.09)';
+  const axisStroke = isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)';
+  const textFill = theme.palette.text.secondary;
+  const variantColor =
+    variant === 'batch'
+      ? theme.palette.primary.main
+      : variant === 'mini-batch'
+        ? theme.palette.success.main
+        : theme.palette.warning.main;
+
+  return (
+    <Box>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={1.5}
+        alignItems={{ xs: 'stretch', sm: 'center' }}
+        justifyContent="space-between"
+        sx={{ mb: 2 }}
+      >
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <Button
+            variant="contained"
+            size="small"
+            startIcon={running ? <PauseIcon /> : <PlayArrowIcon />}
+            onClick={() => setRunning((r) => !r)}
+            disabled={isDone && !running}
+          >
+            {running ? 'Pause' : 'Play'}
+          </Button>
+          <Button
+            variant="outlined"
+            size="small"
+            startIcon={<SkipNextIcon />}
+            onClick={stepOnce}
+            disabled={running || isDone}
+          >
+            Step
+          </Button>
+          <Button variant="outlined" size="small" startIcon={<ReplayIcon />} onClick={reset}>
+            Reset
+          </Button>
+        </Stack>
+
+        <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
+          <Typography variant="caption" color="text.secondary" sx={{ mr: 0.5 }}>
+            Method:
+          </Typography>
+          <Chip
+            label="Batch (m=24)"
+            size="small"
+            color="primary"
+            variant={variant === 'batch' ? 'filled' : 'outlined'}
+            onClick={() => {
+              setVariant('batch');
+              reset();
+            }}
+          />
+          <Chip
+            label="Mini-Batch (k=6)"
+            size="small"
+            color="success"
+            variant={variant === 'mini-batch' ? 'filled' : 'outlined'}
+            onClick={() => {
+              setVariant('mini-batch');
+              reset();
+            }}
+          />
+          <Chip
+            label="Stochastic / SGD (1)"
+            size="small"
+            color="warning"
+            variant={variant === 'sgd' ? 'filled' : 'outlined'}
+            onClick={() => {
+              setVariant('sgd');
+              reset();
+            }}
+          />
+        </Stack>
+      </Stack>
+
+      <Box sx={{ px: 1, mb: 2 }}>
+        <Typography variant="caption" color="text.secondary" display="block">
+          Learning Rate (α): <strong>{alpha.toFixed(2)}</strong> (Max steps: {maxSteps})
+        </Typography>
+        <Slider
+          value={alpha}
+          min={0.02}
+          max={0.35}
+          step={0.01}
+          size="small"
+          aria-label="Gradient descent variant learning rate"
+          onChange={(_e, val) => setAlpha(val as number)}
+        />
+      </Box>
+
+      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap alignItems="center" sx={{ mb: 2 }}>
+        <Chip label={`Step: ${current.step}/${maxSteps}`} size="small" variant="outlined" />
+        <Chip
+          label={`(θ₀, θ₁) = (${current.t0.toFixed(2)}, ${current.t1.toFixed(2)})`}
+          size="small"
+          variant="outlined"
+        />
+        <Chip label={`Full Cost J = ${current.cost.toFixed(3)}`} size="small" variant="outlined" />
+        <Chip
+          label={
+            variant === 'batch'
+              ? 'Smooth path'
+              : variant === 'mini-batch'
+                ? 'Fast + slight wiggle'
+                : 'Noisy wedding dance!'
+          }
+          size="small"
+          sx={{ borderColor: variantColor, color: variantColor }}
+          variant="outlined"
+        />
+      </Stack>
+
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
+        {/* Left: 2D Contour Path */}
+        <Box
+          sx={{
+            p: 1.5,
+            borderRadius: 2,
+            border: '1px solid',
+            borderColor: 'divider',
+            bgcolor: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.6)',
+          }}
+        >
+          <Typography variant="caption" fontWeight={700} color="text.secondary" display="block" sx={{ mb: 0.5 }}>
+            1. Top-Down Bowl Contours (θ₀ vs θ₁)
+          </Typography>
+          <svg viewBox={`0 0 ${w} ${h}`} width="100%" role="img" aria-label="Cost Contour Path">
+            <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke={axisStroke} />
+            <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke={axisStroke} />
+            {[0.25, 0.5, 0.75, 1.0].map((scale) => (
+              <ellipse
+                key={scale}
+                cx={cX(1.0)}
+                cy={cY(1.0)}
+                rx={scale * 110}
+                ry={scale * 72}
+                fill="none"
+                stroke={gridStroke}
+                strokeDasharray="3 3"
+              />
+            ))}
+            <circle cx={cX(1.0)} cy={cY(1.0)} r={5} fill={theme.palette.success.main} opacity={0.55} />
+            <text x={cX(1.0)} y={cY(1.0) - 9} textAnchor="middle" fontSize="9.5" fill={textFill}>
+              Global Min (1, 1)
+            </text>
+            <text x={w / 2} y={h - 8} textAnchor="middle" fontSize="10" fill={textFill}>
+              θ₀
+            </text>
+            <text
+              x={12}
+              y={h / 2}
+              textAnchor="middle"
+              fontSize="10"
+              fill={textFill}
+              transform={`rotate(-90 12 ${h / 2})`}
+            >
+              θ₁
+            </text>
+
+            {history.length > 1 && (
+              <polyline points={trailPoints} fill="none" stroke={variantColor} strokeWidth={2} />
+            )}
+            <circle
+              cx={cX(current.t0)}
+              cy={cY(current.t1)}
+              r={6}
+              fill={variantColor}
+              stroke="#fff"
+              strokeWidth={2}
+            />
+          </svg>
+        </Box>
+
+        {/* Right: Cost vs Step */}
+        <Box
+          sx={{
+            p: 1.5,
+            borderRadius: 2,
+            border: '1px solid',
+            borderColor: 'divider',
+            bgcolor: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.6)',
+          }}
+        >
+          <Typography variant="caption" fontWeight={700} color="text.secondary" display="block" sx={{ mb: 0.5 }}>
+            2. Cost J Over Steps (Smooth vs Noisy)
+          </Typography>
+          <svg viewBox={`0 0 ${w} ${h}`} width="100%" role="img" aria-label="Cost Over Steps">
+            <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke={axisStroke} />
+            <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke={axisStroke} />
+            <text x={w / 2} y={h - 8} textAnchor="middle" fontSize="10" fill={textFill}>
+              Step (0 → {maxSteps})
+            </text>
+            <text
+              x={12}
+              y={h / 2}
+              textAnchor="middle"
+              fontSize="10"
+              fill={textFill}
+              transform={`rotate(-90 12 ${h / 2})`}
+            >
+              Cost J
+            </text>
+
+            {history.length > 1 && (
+              <polyline points={costTrail} fill="none" stroke={variantColor} strokeWidth={2.25} />
+            )}
+            <circle
+              cx={kX(current.step)}
+              cy={kY(current.cost)}
+              r={5.5}
+              fill={variantColor}
+              stroke="#fff"
+              strokeWidth={1.5}
+            />
+          </svg>
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Main Block Renderer
 // ---------------------------------------------------------------------------
@@ -601,6 +957,8 @@ export default function SimulationBlock({ block }: { block: SimulationBlockData 
 
       {block.preset === 'gradient-descent' ? (
         <GradientDescentSimulator block={block} />
+      ) : block.preset === 'gd-variants' ? (
+        <GdVariantsSimulator block={block} />
       ) : (
         <OutlierImpactSimulator block={block} />
       )}

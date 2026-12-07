@@ -353,7 +353,7 @@ export const chartBlockSchema = z.object({
 export const simulationBlockSchema = z.object({
   ...blockBase,
   type: z.literal('simulation'),
-  preset: z.enum(['gradient-descent', 'outlier-impact']),
+  preset: z.enum(['gradient-descent', 'outlier-impact', 'gd-variants']),
   title: z.string().min(1).max(200),
   caption: z.string().max(400).optional(),
   /** Initial parameter defaults & hard upper bounds to protect CPU/memory */

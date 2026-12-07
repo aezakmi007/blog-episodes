@@ -5356,6 +5356,1395 @@ const episode7ContentBlocksEn: ContentBlock[] = [
   },
 ];
 
+/**
+ * Episode 8 — "Pahaad Utarne ke Teen Tareeke, aur Ek Helicopter".
+ * Module 3, Episode 8: Salim teaches Shyam.
+ * Covers Batch/Stochastic/Mini-Batch GD, Multiple-feature GD numerical (Dr. Mehra),
+ * Normal Equation (closed-form solution) + Halwai example, and Linear Regression assumptions.
+ */
+const episode8ContentBlocks: ContentBlock[] = [
+  {
+    id: 's8-scene-shaadi-chhat',
+    type: 'scene',
+    order: 0,
+    sessionLabel: 'Sunday Session #08 · Module 3 · Episode 8',
+    sceneTitle: 'Shaadi Ki Chhat, Halwai Ki Kadhai Aur Dr. Mehra',
+    location: 'Shyam ke ghar ki chhat, Bhaiya ki shaadi se teen din pehle',
+    time: 'Sunday, 11:00 AM',
+    ambientDescription:
+      'Chhat par halwai ki bhatti lagi hai. Badi kadhai mein garma-garam boondi chhan rahi hai aur 500 laddoo bandhne hain. Neeche aangan mein Dr. Mehra (Mausi ke devar) poore khandaan ka BP check kar rahe hain, kyunki Mummy ka order hai: "Shaadi mein koi behosh nahi hona chahiye." Salim ke haath mein laddoo hai — aur ye uska teesra hai.',
+    backgroundTheme: 'balcony-morning',
+    transitionStyle: 'fade',
+  },
+  {
+    id: 's8-narration-intro',
+    type: 'narration',
+    order: 1,
+    tone: 'scene-setting',
+    bodyMarkdown:
+      'Pichhle Sunday Shyam ne kohre mein pahaad utarne ka tareeka — **Gradient Descent** — sikhaya tha. Lekin har ek kadam ke liye poore dataset ko ghumna bade data par bahut slow padta hai. Aaj shaadi ke laddoo chakhte hue Salim teen naye raaste batayega — aur ek seedha **Helicopter**.',
+  },
+  {
+    id: 's8-dialogue-laddoo-opening',
+    type: 'dialogue',
+    order: 2,
+    lines: [
+      {
+        id: 'e8d1',
+        speaker: 'shyam',
+        text: 'Abe, ye laddoo mehmaanon ke liye hain! Teen kha chuka hai tu.',
+        stageDirection: 'laddoo ka dabba Salim ke haath se kheenchne ki koshish karte hue',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d2',
+        speaker: 'salim',
+        text: 'Main bhi toh mehmaan hoon.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e8d3',
+        speaker: 'shyam',
+        text: 'Tu ghar ka hai, nalayak.',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e8d4',
+        speaker: 'salim',
+        text: 'Toh ghar ke laddoo pe pehla haq mera! Waise aaj teacher kaun hai?',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e8d5',
+        speaker: 'shyam',
+        text: 'Tu. Par jaldi padha, Mummy ne mujhe tent wale ka hisaab dekhne bheja hai.',
+        emphasis: 'none',
+        displayOrder: 4,
+      },
+      {
+        id: 'e8d6',
+        speaker: 'salim',
+        text: 'Bilkul. Aur aaj ka topic halwai ji ne khud tayyar kar diya hai! Pichhle hafte pahaad utarte waqt har kadam se pehle tune kya kiya?',
+        emphasis: 'none',
+        displayOrder: 5,
+      },
+      {
+        id: 'e8d7',
+        speaker: 'shyam',
+        text: 'Saare data points ki galti dekhi, average gradient nikaala, phir ek kadam liya.',
+        emphasis: 'none',
+        displayOrder: 6,
+      },
+      {
+        id: 'e8d8',
+        speaker: 'salim',
+        text: 'Ab soch — Bhaiya ki shaadi mein 500 laddoo bane. Halwai ji ko meetha check karke cheeni adjust karni hai. Kya wo saare 500 laddoo chakhenge?',
+        emphasis: 'none',
+        displayOrder: 7,
+      },
+      {
+        id: 'e8d9',
+        speaker: 'shyam',
+        text: 'Saare chakh liye toh baaraat mein kya khilayenge?',
+        emphasis: 'bold',
+        displayOrder: 8,
+      },
+      {
+        id: 'e8d10',
+        speaker: 'salim',
+        text: 'Bas! Yahi aaj ka pehla sawaal hai: har update se pehle kitna data dekhna hai?',
+        emphasis: 'bold',
+        displayOrder: 9,
+      },
+    ],
+  },
+  {
+    id: 's8-divider-gd-variants',
+    type: 'divider',
+    order: 3,
+    style: 'chai-cup',
+    label: '1. Gradient Descent Ke Teen Bhai',
+  },
+  {
+    id: 's8-table-halwai-analogies',
+    type: 'table',
+    order: 4,
+    caption: 'Halwai ji ke teen tareeke vs Gradient Descent ke teen variants',
+    columns: ['Tareeka', 'Halwai ji kya karte hain', 'ML mein har update par'],
+    rows: [
+      ['Batch GD', 'Saare 500 laddoo chakho, phir cheeni adjust karo', 'Poora dataset (sab m examples) dekh ke 1 update'],
+      ['Stochastic GD (SGD)', 'Ek random laddoo chakho, turant cheeni adjust karo', 'Sirf 1 random example par turant weight update'],
+      ['Mini-Batch GD', 'Ek thaali ke 32 laddoo chakho, phir adjust karo', 'Ek chhota batch (k = 32, 64, 128 examples) par update'],
+    ],
+  },
+  {
+    id: 's8-formula-gd-variants',
+    type: 'formula',
+    order: 5,
+    title: "Salim's Blackboard: Formula Mein Farak",
+    formula: 'Batch: {θ}_j := {θ}_j − {α}·(1/{m})·Σ({h}({x}^(i))−{y}^(i)){x}_j^(i)  |  Mini-Batch: (1/{k})·Σ_1^k  |  SGD: sirf 1 example {i}',
+    variables: [
+      { symbol: 'm', meaning: 'Poora dataset size (Batch GD har kadam mein sab m rows padhta hai)' },
+      { symbol: 'k', meaning: 'Mini-batch size — aam taur par 32, 64, 128 ya 256' },
+      { symbol: '1 Epoch', meaning: 'Poore dataset m par ek poori chakkar (Batch = 1 update/epoch, SGD = m updates/epoch)' },
+    ],
+    stepByStepExplanation: [
+      'Batch GD: Saare m examples ka average gradient nikaal kar ek smooth update karta hai.',
+      'Mini-Batch GD: Sirf k examples ka average nikaalta hai — GPU vectorization aur speed dono milte hain.',
+      'Stochastic GD (SGD): Bina average ke har ek random example i ke baad turant weights update karta hai.',
+    ],
+    allowCopy: true,
+  },
+  {
+    id: 's8-dialogue-dance-oscillation',
+    type: 'dialogue',
+    order: 6,
+    lines: [
+      {
+        id: 'e8d11',
+        speaker: 'shyam',
+        text: 'Batch toh sabse accurate hai na? Saara data dekh ke bina galti kadam leta hai.',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d12',
+        speaker: 'salim',
+        text: 'Accurate aur smooth zaroor hai. Lekin 1 crore rows aur 5,000 features soch! Ek chhote se kadam ke liye poora 1 crore rows ka hisaab, aur aise hazaaron kadam!',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e8d13',
+        speaker: 'shyam',
+        text: 'Halwai ji 500 laddoo chakh ke wahin so jaayenge.',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e8d14',
+        speaker: 'salim',
+        text: 'Aur SGD bijli ki tarah tez hai — ek laddoo chakha, turant update! Par har laddoo thoda alag hota hai. Kisi mein boondi zyada, kisi mein meetha kam. Isliye kadam seedhe nahi, idhar-udhar jhoomte hue chalte hain.',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e8d15',
+        speaker: 'shyam',
+        text: 'Bilkul waise hi jaise tu shaadi ke DJ par naachta hai.',
+        emphasis: 'none',
+        displayOrder: 4,
+      },
+      {
+        id: 'e8d16',
+        speaker: 'salim',
+        text: 'Main bahut achha naachta hoon!',
+        emphasis: 'none',
+        displayOrder: 5,
+      },
+      {
+        id: 'e8d17',
+        speaker: 'shyam',
+        text: 'Tu naachta nahi, minimum ke aas-paas oscillate karta hai.',
+        emphasis: 'bold',
+        displayOrder: 6,
+      },
+    ],
+  },
+  {
+    id: 's8-sim-gd-variants',
+    type: 'simulation',
+    order: 7,
+    preset: 'gd-variants',
+    title: 'Khud Dekho: Batch vs Mini-Batch vs Stochastic (Salim ka Wedding Dance!)',
+    defaultLearningRate: 0.14,
+    maxSteps: 40,
+    caption:
+      'Method chips switch karke Play dabao — Batch seedha minimum jaata hai, Mini-Batch tez aur steady rehta hai, aur SGD zig-zag dance karta hai!',
+  },
+  {
+    id: 's8-concept-gd-comparison',
+    type: 'concept',
+    order: 8,
+    anchorId: 'gd-variants',
+    conceptName: 'Batch vs Stochastic vs Mini-Batch GD',
+    simpleDefinition:
+      'Teeno algorithms ek hi update rule use karte hain — farak sirf itna hai ki ek kadam lene se pehle kitne examples dekhe jaate hain.',
+    technicalDefinition:
+      'Batch GD har epoch mein 1 exact gradient step leta hai (O(m) per step). SGD har sample par noisy step leta hai (m steps/epoch) jisse learning rate decay ke saath converge hota hai. Mini-Batch (k=32..256) variance kam karta hai aur SIMD/GPU parallelism ka poora fayda uthata hai.',
+    realWorldExample:
+      'Bonus trick: jab cost surface mein chhote gaddhe (local minima) hon, toh SGD ka jhoomta hua noise un gaddhon se bahar nikalne mein madad karta hai! scikit-learn mein SGDRegressor aur SGDClassifier isi par chalte hain.',
+    relatedTerms: ['Epoch', 'Batch Size', 'Learning Rate Decay', 'Local Minima'],
+    bookmarkable: true,
+  },
+  {
+    id: 's8-table-gd-comparison',
+    type: 'table',
+    order: 9,
+    caption: 'Teeno GD variants ka side-by-side comparison',
+    columns: ['Feature', 'Batch GD', 'Stochastic GD (SGD)', 'Mini-Batch GD'],
+    rows: [
+      ['Data per update', 'Poora dataset (m)', '1 random example', 'k examples (32–256)'],
+      ['Speed per update', 'Sabse slow', 'Sabse tez', 'Tez + vectorized'],
+      ['Raasta (Path)', 'Smooth, seedha', 'Zig-zag, noisy', 'Halka jhoomta, control mein'],
+      ['Memory requirement', 'Poora data RAM mein', 'Bahut kam', 'Kam'],
+      ['Bade data par', 'Mushkil / Slow', 'Chalta hai (needs α decay)', 'Industry Default ✅'],
+    ],
+  },
+  {
+    id: 's8-divider-dr-mehra',
+    type: 'divider',
+    order: 10,
+    style: 'scene-break',
+    label: '2. Multiple Features Ke Saath GD: Dr. Mehra Ka Numerical',
+  },
+  {
+    id: 's8-dialogue-dr-mehra',
+    type: 'dialogue',
+    order: 11,
+    lines: [
+      {
+        id: 'e8d18',
+        speaker: 'shyam',
+        text: 'Neeche aangan se Dr. Mehra chilla rahe hain — "Shyam, in teen mehmaanon ki reading note kar lo!"',
+        stageDirection: 'chhat ki railng se neeche jhaankte hue',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d19',
+        speaker: 'salim',
+        text: 'Perfect! Aaj ka multiple-features numerical yahin se banega. Teen mehmaan, do features — BMI (x₁) aur Diastolic BP (x₂) — aur ek health score target y.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e8d20',
+        speaker: 'shyam',
+        text: 'Chalo solve karte hain. Starting weights: θ₀ = 5, θ₁ = −0.03, θ₂ = −0.03, aur α = 0.02.',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+    ],
+  },
+  {
+    id: 's8-table-dr-mehra-data',
+    type: 'table',
+    order: 12,
+    caption: 'Dr. Mehra ka dataset (m = 3): Model h(x) = θ₀ + θ₁·BMI + θ₂·Diastolic',
+    columns: ['Mehmaan', 'BMI (x₁)', 'Diastolic BP (x₂)', 'Health Score (y)', 'Predicted h(x)', 'Error (h − y)'],
+    rows: [
+      ['Mausi', '35', '80', '1.81', '5 − 1.05 − 2.40 = 1.55', '−0.26'],
+      ['Chacha', '25', '80', '1.22', '5 − 0.75 − 2.40 = 1.85', '+0.63'],
+      ['Fufa ji', '30', '100', '1.71', '5 − 0.90 − 3.00 = 1.10', '−0.61'],
+    ],
+    note: 'Shuruati cost J_old = (1 / 6) * [(-0.26)^2 + (0.63)^2 + (-0.61)^2] = (0.0676 + 0.3969 + 0.3721) / 6 ≈ 0.139.',
+  },
+  {
+    id: 's8-formula-mehra-numerical',
+    type: 'formula',
+    order: 13,
+    title: "Salim's Blackboard: Gradients aur Simultaneous Update",
+    formula: '∂{J}/∂{θ}_0 = −0.08  |  ∂{J}/∂{θ}_1 = −3.883  |  ∂{J}/∂{θ}_2 = −10.467  ⟹  {θ}_new = [5.0016, 0.0477, 0.1793]',
+    variables: [
+      { symbol: 'dJ / dtheta_0', meaning: '(1/3) * (-0.26 + 0.63 - 0.61) = -0.24 / 3 = -0.08 (kyunki x_0 = 1)' },
+      { symbol: 'dJ / dtheta_1', meaning: '(1/3) * [(-0.26)(35) + (0.63)(25) + (-0.61)(30)] = -11.65 / 3 = -3.883' },
+      { symbol: 'dJ / dtheta_2', meaning: '(1/3) * [(-0.26)(80) + (0.63)(80) + (-0.61)(100)] = -31.4 / 3 = -10.467' },
+    ],
+    stepByStepExplanation: [
+      'Har parameter θ_j ka gradient uske feature x_j se multiply hokar aata hai.',
+      'θ₀ update: 5 - 0.02 * (-0.08) = 5.0016.',
+      'θ₁ update: -0.03 - 0.02 * (-3.883) = -0.03 + 0.0777 = 0.0477.',
+      'θ₂ update: -0.03 - 0.02 * (-10.467) = -0.03 + 0.2093 = 0.1793.',
+    ],
+    allowCopy: true,
+  },
+  {
+    id: 's8-chart-gradient-explosion',
+    type: 'chart',
+    order: 14,
+    title: 'Unscaled Features Ka Khel: Har Parameter Ka Gradient Magnitude |∂J / ∂θⱼ|',
+    chartType: 'bar',
+    xAxisLabel: 'Parameter (Feature Scale)',
+    yAxisLabel: 'Gradient Magnitude',
+    dataPoints: [
+      { label: 'θ₀ (x₀ = 1)', values: { value: 0.08 } },
+      { label: 'θ₁ (BMI: 25–35)', values: { value: 3.883 } },
+      { label: 'θ₂ (BP: 80–100)', values: { value: 10.467 } },
+    ],
+    caption: 'BP ka scale 80–100 hone ki wajah se θ₂ ka gradient θ₀ se 130× bada hai — ek hi α = 0.02 par θ₂ aasmaan chhoo leta hai!',
+  },
+  {
+    id: 's8-confusion-mehra-explosion',
+    type: 'confusion',
+    order: 15,
+    misconception: 'Shyam calculator dekh ke chaunk gaya: "Pehle cost 0.139 thi... 1 kadam ke baad cost seedha 209.2 ho gayi! Ye kaisa descent hai?!"',
+    clarification:
+      'Ye pahaad se utarna nahi, helicopter se kood jaana hai! Kyunki BP (80–100) scale mein x₀ (1) se bahut bada hai, θ₂ ka gradient (−10.47) bahut massive aaya. α = 0.02 par kadam itna bada tha ki model tali ke upar se kood ke doosri pahadi par chadh gaya. Do ilaaj: (1) Feature Scaling (Episode 5) se BMI aur BP ko same scale par laao, ya (2) α ko 0.0001 tak chhota karo.',
+    relatedConceptRef: 'gd-variants',
+  },
+  {
+    id: 's8-table-alpha-mehra',
+    type: 'table',
+    order: 16,
+    caption: 'Dr. Mehra ke data par 1 step ke baad α ka asar (J_old = 0.139)',
+    columns: ['Learning Rate (α)', 'Ek step ke baad Cost J_new', 'Result'],
+    rows: [
+      ['0.02', '209.2', '💥 Diverge (1,500× badh gayi!)'],
+      ['0.001', '0.54', '❌ Ab bhi badhi'],
+      ['0.0001', '0.132', '✅ Kam hui!'],
+    ],
+  },
+  {
+    id: 's8-exam-tip-check-cost',
+    type: 'examTip',
+    order: 17,
+    importance: 'high',
+    tip: 'Exam & Debugging Tip: GD ka numerical step solve karne ke baad hamesha nayi θ se J_new check karo. Agar J_new > J_old ho, toh ya toh α bahut bada hai ya features scaled nahi hain!',
+  },
+  {
+    id: 's8-banter-mummy-behosh',
+    type: 'banter',
+    order: 18,
+    speaker: 'shyam',
+    text: 'Toh Dr. Mehra ki readings ne hamara ML model hi behosh kar diya! Bas Mummy ko mat batana.',
+    reactionEmoji: '🩺',
+  },
+  {
+    id: 's8-divider-normal-equation',
+    type: 'divider',
+    order: 19,
+    style: 'chai-cup',
+    label: '3. Normal Equation: Seedha Helicopter',
+  },
+  {
+    id: 's8-dialogue-helicopter',
+    type: 'dialogue',
+    order: 20,
+    lines: [
+      {
+        id: 'e8d21',
+        speaker: 'shyam',
+        text: 'Yaar ye kadam lena, α dhoondhna, scaling karna... itna jhanjhat! Linear Regression ke liye koi seedha shortcut nahi hai?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d22',
+        speaker: 'salim',
+        text: 'Hai na! Helicopter — yaani Normal Equation (Closed-Form Solution). Bina ek bhi kadam liye, matrix algebra se seedha tali ka exact address nikaal deta hai.',
+        conceptRef: 'normal-equation',
+        emphasis: 'bold',
+        displayOrder: 1,
+      },
+    ],
+  },
+  {
+    id: 's8-formula-normal-equation',
+    type: 'formula',
+    order: 21,
+    title: "Salim's Blackboard: The Normal Equation (Helicopter)",
+    formula: '{θ} = ({X}^T {X})^{-1} {X}^T {y}',
+    variables: [
+      { symbol: 'X', meaning: 'n × (d + 1) design matrix, jiska pehla column hamesha 1s ka hota hai (intercept θ₀ ke liye)' },
+      { symbol: 'y', meaning: 'n × 1 target vector' },
+      { symbol: 'X^T X', meaning: '(d + 1) × (d + 1) square matrix — iska inverse nikalna sabse mehenga step hai' },
+    ],
+    stepByStepExplanation: [
+      'Saare predictions ek saath matrix form mein: y_hat = X · θ.',
+      'Cost J(θ) = (1 / 2n) * (Xθ - y)^T (Xθ - y).',
+      'Minimum par poora gradient zero hota hai: dJ/dθ = 0 ⟹ X^T X θ = X^T y.',
+      'Dono taraf (X^T X)^(-1) se multiply karo: θ = (X^T X)^(-1) X^T y. Koi α nahi, koi iteration nahi!',
+    ],
+    allowCopy: true,
+  },
+  {
+    id: 's8-example-halwai-helpers',
+    type: 'example',
+    order: 22,
+    title: 'Halwai ji ke Helpers: Experience vs Laddoo Thaaliyaan/Ghanta',
+    scenario:
+      '4 helpers ka data hai — Experience (x): [1, 2, 3, 4] saal, aur Thaaliyaan/ghanta (y): [3, 4, 6, 7]. Bina Gradient Descent chalaye Normal Equation se exact best line nikaalte hain.',
+    walkthroughMarkdown:
+      '1. **Matrix X** (pehla column 1s): rows `[1,1], [1,2], [1,3], [1,4]` aur `y = [3, 4, 6, 7]`.\n2. **XᵀX aur Xᵀy:** `XᵀX = [[4, 10], [10, 30]]`, `Xᵀy = [20, 57]`.\n3. **2×2 Inverse:** `det = 4(30) − 10(10) = 20`. So `(XᵀX)⁻¹ = (1/20) · [[30, −10], [−10, 4]]`.\n4. **θ calculate karo:** `θ = (1/20) · [30(20) − 10(57), −10(20) + 4(57)] = (1/20) · [30, 28] = [1.5, 1.4]`!',
+    outcome:
+      'Model ready: ŷ = 1.5 + 1.4x. Ek 5-saal experienced helper ek ghante mein 1.5 + 1.4(5) = 8.5 thaaliyaan laddoo bandhega!',
+  },
+  {
+    id: 's8-chart-halwai-normal-eq',
+    type: 'chart',
+    order: 23,
+    title: 'Normal Equation Result: Helper Experience vs Laddoo Thaaliyaan/hr',
+    chartType: 'scatter',
+    xAxisLabel: 'Experience (Saal)',
+    yAxisLabel: 'Thaaliyaan / Ghanta',
+    dataPoints: [
+      { label: 'Helper 1 (1 yr)', values: { x: 1, y: 3 } },
+      { label: 'Helper 2 (2 yr)', values: { x: 2, y: 4 } },
+      { label: 'Helper 3 (3 yr)', values: { x: 3, y: 6 } },
+      { label: 'Helper 4 (4 yr)', values: { x: 4, y: 7 } },
+    ],
+    trendLine: { slope: 1.4, intercept: 1.5, label: 'ŷ = 1.5 + 1.4x' },
+    annotations: [{ x: 4, y: 7, label: 'Exact Normal Eq Fit' }],
+    caption: 'Bina ek bhi GD step liye, Normal Equation seedha exact line θ₀ = 1.5, θ₁ = 1.4 de deta hai.',
+  },
+  {
+    id: 's8-dialogue-helicopter-cost',
+    type: 'dialogue',
+    order: 24,
+    lines: [
+      {
+        id: 'e8d23',
+        speaker: 'shyam',
+        text: 'Agar ye itna aasaan hai, toh tune GD mein itna dimaag kyun khapaya? Sab helicopter se kyun nahi jaate?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d24',
+        speaker: 'salim',
+        text: 'Kyunki helicopter bahut mehenga padta hai jab features badhte hain! X^T X ka size (d+1)×(d+1) hota hai. Matrix inverse nikalne ka kharcha O(d^3) ke hisaab se badhta hai.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e8d25',
+        speaker: 'shyam',
+        text: 'Matlab 5,000 features hon toh 5,001 × 5,001 matrix ka inverse?! Bhaiya ki shaadi ka poora budget wahin udd jaayega!',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+    ],
+  },
+  {
+    id: 's8-chart-normal-eq-cost',
+    type: 'chart',
+    order: 25,
+    title: 'Helicopter Ka Bill: Features (d) Badhne Par O(d³) Compute Explosion',
+    chartType: 'line',
+    xAxisLabel: 'Number of Features (d, in thousands)',
+    yAxisLabel: 'Relative Compute Cost',
+    dataPoints: [
+      { label: '1k', values: { featuresK: 1, cost: 1 } },
+      { label: '2k', values: { featuresK: 2, cost: 8 } },
+      { label: '4k', values: { featuresK: 4, cost: 64 } },
+      { label: '6k', values: { featuresK: 6, cost: 216 } },
+      { label: '8k', values: { featuresK: 8, cost: 512 } },
+      { label: '10k', values: { featuresK: 10, cost: 1000 } },
+    ],
+    caption: 'Features 10× badhne par Normal Equation ka compute 1,000× badh jaata hai! Rule of thumb: d > 10,000 ho toh Gradient Descent chuno.',
+  },
+  {
+    id: 's8-concept-normal-equation',
+    type: 'concept',
+    order: 26,
+    anchorId: 'normal-equation',
+    conceptName: 'Normal Equation vs Gradient Descent',
+    simpleDefinition:
+      'Normal Equation ek step mein exact optimal θ nikaalta hai, jabki Gradient Descent iterative steps se pahunchta hai.',
+    technicalDefinition:
+      'θ = (X^T X)^(-1) X^T y ko learning rate ya feature scaling ki zaroorat nahi hoti, lekin matrix inversion O(d^3) lagta hai. Agar X^T X singular (non-invertible) ho toh np.linalg.pinv (pseudo-inverse) ya redundant feature removal/regularization use karte hain.',
+    realWorldExample:
+      'X^T X invertible kab nahi hota? Do cases: (1) Redundant features (jaise size sq ft aur sq meter dono ek saath), ya (2) Features rows se zyada hon (d > n). Aur haan — Logistic Regression ya Neural Nets mein Normal Equation kaam nahi aata, wahan sirf GD chalta hai!',
+    relatedTerms: ['Closed-Form Solution', 'Matrix Inverse', 'Pseudo-Inverse', 'O(d³)'],
+    bookmarkable: true,
+  },
+  {
+    id: 's8-table-gd-vs-normal',
+    type: 'table',
+    order: 27,
+    caption: 'Gradient Descent vs Normal Equation: Kab Kaunsa Use Karein?',
+    columns: ['Aspect', 'Gradient Descent', 'Normal Equation'],
+    rows: [
+      ['Learning rate α', 'Chunna padta hai', 'Zaroorat nahi'],
+      ['Iterations', 'Kai steps chahiye', '1 direct calculation'],
+      ['Feature scaling', 'Bahut zaroori', 'Zaroori nahi'],
+      ['Bahut features (d > 10,000)', 'Tez chalta hai ✅', 'Bahut slow (~O(d³)) ❌'],
+      ['Doosre ML/DL models par', 'Sab par chalta hai ✅', 'Sirf Linear Regression ❌'],
+    ],
+  },
+  {
+    id: 's8-divider-assumptions',
+    type: 'divider',
+    order: 28,
+    style: 'scene-break',
+    label: '4. Linear Regression Ke Assumptions',
+  },
+  {
+    id: 's8-dialogue-assumptions',
+    type: 'dialogue',
+    order: 29,
+    lines: [
+      {
+        id: 'e8d26',
+        speaker: 'shyam',
+        text: 'Ek baat bata — kya ye seedhi line wala model har dataset par blind chala sakte hain?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d27',
+        speaker: 'salim',
+        text: 'Nahi bhai. Linear Regression ki 6 shartein hain — bilkul Mummy ki shaadi wali sharton ki tarah: "Naachna hai, par izzat se."',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e8d28',
+        speaker: 'shyam',
+        text: 'Wo shart khaas tere liye thi.',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+    ],
+  },
+  {
+    id: 's8-table-assumptions',
+    type: 'table',
+    order: 30,
+    caption: 'Linear Regression ke 6 Core Assumptions (aur unhe check karne ke tareeke)',
+    columns: ['#', 'Assumption', 'Matlab', 'Kaise Check Karein'],
+    rows: [
+      ['1', 'Linearity', 'x aur y ka relation lagbhag seedhi line ho', 'Scatter plot / Pair plot'],
+      ['2', 'Normality of Residuals', 'Residuals bell curve (Normal) follow karein', 'Histogram, Q-Q plot'],
+      ['3', 'No Multicollinearity', 'Features aapas mein heavily correlated na hon', 'Heatmap, VIF (< 5 ideal)'],
+      ['4', 'Zero Mean Residuals', 'Galtiyaan kisi ek direction mein biased na hon', 'mean(residuals) ≈ 0'],
+      ['5', 'No Autocorrelation', 'Ek residual agle par depend na kare (time series!)', 'Durbin-Watson test (≈ 2 best)'],
+      ['6', 'Homoscedasticity', 'Residuals ka spread har x par barabar ho (no funnel)', 'Residual vs Predicted plot'],
+    ],
+    note: 'Durbin-Watson (0 se 4): ≈ 2 matlab no autocorrelation ✅ | < 2 matlab positive | > 2 matlab negative autocorrelation.',
+  },
+  {
+    id: 's8-example-multicollinearity',
+    type: 'example',
+    order: 31,
+    title: 'Multicollinearity: Height, Weight aur BMI ek hi kahani suna rahe hain!',
+    scenario:
+      'Maan lo tumhare model mein 3 features hain: Height, Weight, aur BMI. Kya dikkat hogi?',
+    walkthroughMarkdown:
+      'Kyunki `BMI = Weight / Height²`, ye teeno features aapas mein heavily correlated hain. Model confuse ho jaata hai ki y par asar Height ka hai ya BMI ka — weights ajeeb tarah se bade ya opposite sign ke ho jaate hain (high **VIF**).',
+    outcome:
+      'Bilkul waise jaise shaadi mein 3 Chacha ek hi baat par 3 alag opinion dein aur Bhaiya confuse ho jaayein! Ilaaj: redundant feature hatao ya Regularization (Episode 9!) lagao.',
+  },
+  {
+    id: 's8-summary-episode-8',
+    type: 'summary',
+    order: 32,
+    title: 'Aaj Salim Ne Shyam Ko Kya Sikhaya?',
+    points: [
+      'Batch GD har update par poora data (m) dekhta hai — smooth hai par bade data par slow.',
+      'Stochastic GD (SGD) 1 random example par update karta hai — tez par noisy (wedding dance!).',
+      'Mini-Batch GD k examples (32–256) par update karta hai — speed aur stability ka industry default.',
+      'Multiple features mein unscaled features + bada α = 1 hi step mein Cost explosion (Dr. Mehra case!).',
+      'Normal Equation θ = (X^T X)^(-1) X^T y bina α aur iterations ke seedha solution deta hai, par O(d³) mehenga hai.',
+      'Agar X^T X singular ho toh pseudo-inverse (pinv) use karo ya redundant features hatao.',
+      '6 Assumptions: Linearity, Normal residuals, No multicollinearity (VIF), Mean ≈ 0, No autocorrelation (DW ≈ 2), Homoscedasticity.',
+    ],
+  },
+  {
+    id: 's8-quiz-chai-break',
+    type: 'quiz',
+    order: 33,
+    title: 'Chai Break Quiz ☕',
+    questions: [
+      {
+        id: 's8q1',
+        questionType: 'multiple-choice',
+        prompt: 'Tumhare paas 5 crore rows ka dataset hai. Kaunsa Gradient Descent variant sabse sahi rahega?',
+        options: [
+          { id: 'a', text: 'Batch GD' },
+          { id: 'b', text: 'Mini-Batch GD' },
+          { id: 'c', text: 'Normal Equation' },
+          { id: 'd', text: 'Pure Stochastic GD bina decay ke' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'Mini-Batch GD (e.g., k=64 ya 128) 5 crore rows par tez vectorization aur controlled convergence deta hai — yahi industry default hai.',
+      },
+      {
+        id: 's8q2',
+        questionType: 'multiple-choice',
+        prompt: 'Agar X^T X = [[2, 4], [4, 10]] aur X^T y = [6, 16]^T ho, toh Normal Equation se θ = [θ₀, θ₁] kya aayega?',
+        options: [
+          { id: 'a', text: '[1, 2]' },
+          { id: 'b', text: '[-1, 2]' },
+          { id: 'c', text: '[2, -1]' },
+          { id: 'd', text: '[3, 1]' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'det = 2(10) - 4(4) = 4. Inverse = (1/4)[[10, -4], [-4, 2]]. Multiply by [6, 16]: (1/4)[60 - 64, -24 + 32] = (1/4)[-4, 8] = [-1, 2].',
+      },
+      {
+        id: 's8q3',
+        questionType: 'multiple-choice',
+        prompt: 'Dataset mein 10,000 features hain. Normal Equation chuno ya Gradient Descent?',
+        options: [
+          { id: 'a', text: 'Normal Equation (kyunki α nahi chahiye)' },
+          { id: 'b', text: 'Gradient Descent (kyunki 10,001 × 10,001 inverse O(d³) bahut mehenga hai)' },
+        ],
+        correctOptionId: 'b',
+        explanation: '10,000 features par O(d³) matrix inversion bahut slow aur memory-heavy ho jaata hai; Mini-Batch Gradient Descent kahin zyada tez chalta hai.',
+      },
+      {
+        id: 's8q4',
+        questionType: 'multiple-choice',
+        prompt: 'Residual check karne par Durbin-Watson test ki value 0.6 aayi. Iska kya matlab hai?',
+        options: [
+          { id: 'a', text: 'No autocorrelation (sab perfect hai)' },
+          { id: 'b', text: 'Positive autocorrelation (residuals ek doosre par depend kar rahe hain)' },
+          { id: 'c', text: 'Negative autocorrelation' },
+          { id: 'd', text: 'Zero mean error' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'Durbin-Watson ≈ 2 ka matlab no autocorrelation. 0.6 value 2 se kaafi kam hai, jo strong positive autocorrelation dikhati hai (time series mein common).',
+      },
+    ],
+  },
+  {
+    id: 's8-homework-episode-8',
+    type: 'homework',
+    order: 34,
+    dueLabel: 'Agle Sunday shaam tak',
+    difficulty: 'medium',
+    tasks: [
+      'Socho tum shaadi ke halwai ho aur 1,000 laddoo bane hain. Tum Batch, Stochastic ya Mini-Batch mein se kaunsa tareeka chunoge aur batch size k kya rakhoge?',
+      'Comments mein apna jawab aur reason likho — sabse funny reason wale ko Salim ek laddoo dega (agar bacha toh!). 😄',
+    ],
+  },
+  {
+    id: 's8-dialogue-teaser',
+    type: 'dialogue',
+    order: 35,
+    lines: [
+      { id: 'e8d29', speaker: 'shyam', text: 'Agli baar meri class. Shaadi ke baad seedha milenge!', emphasis: 'none', displayOrder: 0 },
+      { id: 'e8d30', speaker: 'salim', text: 'Kya padhayega?', emphasis: 'none', displayOrder: 1 },
+      {
+        id: 'e8d31',
+        speaker: 'shyam',
+        text: 'Tujhe Chintu yaad hai? Mohalle ka topper, jo Class 10 mein pichhle saal ke saare papers ratt ke gaya tha?',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      { id: 'e8d32', speaker: 'salim', text: 'Haan! Aur jab board exam mein naya paper aaya toh...', emphasis: 'none', displayOrder: 3 },
+      {
+        id: 'e8d33',
+        speaker: 'shyam',
+        text: '...seedha fail! Agle Sunday wahi kahani: Overfitting, Underfitting, aur Regularization — Ridge aur Lasso.',
+        emphasis: 'bold',
+        displayOrder: 4,
+      },
+      { id: 'e8d34', speaker: 'salim', text: 'Waise Chintu aajkal karta kya hai?', emphasis: 'none', displayOrder: 5 },
+      { id: 'e8d35', speaker: 'shyam', text: 'Gupta ji ke saath property dealer ban gaya hai. Har flat ka rate ratta hua hai!', emphasis: 'none', displayOrder: 6 },
+      { id: 'e8d36', speaker: 'salim', text: 'Tabhi dono har naye flat par "vibe" bolte hain!', emphasis: 'none', displayOrder: 7 },
+    ],
+  },
+  {
+    id: 's8-teaser-next-episode',
+    type: 'teaser',
+    order: 36,
+    nextEpisodeTitle: 'Ratta Maar Model: Overfitting aur Regularization',
+    nextEpisodeSlug: toSlug('Ratta Maar Model Overfitting Aur Regularization'),
+    teaserText:
+      'Agle Sunday: Shyam sikhayega Overfitting vs Underfitting, Bias-Variance Tradeoff, aur Ridge & Lasso Regularization — Chintu topper ki kahani ke saath!',
+  },
+];
+
+/**
+ * Episode 8 (English version) — "Three Ways Down the Mountain, and a Helicopter".
+ */
+const episode8ContentBlocksEn: ContentBlock[] = [
+  {
+    id: 's8-en-scene-shaadi-chhat',
+    type: 'scene',
+    order: 0,
+    sessionLabel: 'Sunday Session #08 · Module 3 · Episode 8',
+    sceneTitle: 'Wedding Rooftop, Frying Boondi & Dr. Mehra',
+    location: 'Shyam\'s rooftop, three days before his brother\'s wedding',
+    time: 'Sunday, 11:00 AM',
+    ambientDescription:
+      'A caterer\'s stove is roaring on the rooftop. Golden boondi is frying in a giant wok to roll 500 wedding laddoos. Downstairs in the courtyard, Dr. Mehra (the family relative) is checking everyone\'s blood pressure under Mom\'s strict decree: "Nobody faints at this wedding." Salim already has a laddoo in hand — his third.',
+    backgroundTheme: 'balcony-morning',
+    transitionStyle: 'fade',
+  },
+  {
+    id: 's8-en-narration-intro',
+    type: 'narration',
+    order: 1,
+    tone: 'scene-setting',
+    bodyMarkdown:
+      'Last Sunday, Shyam taught **Gradient Descent** in the hilltop fog. But scanning an entire massive dataset before every single step is painfully slow at scale. Today, between laddoos on a bustling wedding rooftop, Salim reveals three ways down the mountain — plus a direct **Helicopter**.',
+  },
+  {
+    id: 's8-en-dialogue-laddoo-opening',
+    type: 'dialogue',
+    order: 2,
+    lines: [
+      {
+        id: 'e8d1-en',
+        speaker: 'shyam',
+        text: 'Hey! Those laddoos are for the wedding guests. That is your third one!',
+        stageDirection: 'trying to snatch the box out of Salim\'s hands',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d2-en',
+        speaker: 'salim',
+        text: 'I am a guest too.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e8d3-en',
+        speaker: 'shyam',
+        text: 'You practically live here.',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e8d4-en',
+        speaker: 'salim',
+        text: 'Then family gets first dibs! Wait — I am teaching today, right?',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e8d5-en',
+        speaker: 'shyam',
+        text: 'Yes. Just make it snappy — Mom sent me to settle the tent vendor\'s bill.',
+        emphasis: 'none',
+        displayOrder: 4,
+      },
+      {
+        id: 'e8d6-en',
+        speaker: 'salim',
+        text: 'Deal. And the caterer practically set up today\'s lesson! Last week, what did you do before taking a single step downhill?',
+        emphasis: 'none',
+        displayOrder: 5,
+      },
+      {
+        id: 'e8d7-en',
+        speaker: 'shyam',
+        text: 'Checked the error on all data points, averaged the gradient, then took one step.',
+        emphasis: 'none',
+        displayOrder: 6,
+      },
+      {
+        id: 'e8d8-en',
+        speaker: 'salim',
+        text: 'Now imagine 500 laddoos are made for the wedding. The chef needs to check sweetness and adjust sugar. Will he taste all 500?',
+        emphasis: 'none',
+        displayOrder: 7,
+      },
+      {
+        id: 'e8d9-en',
+        speaker: 'shyam',
+        text: 'If he eats all 500, what will the guests eat?',
+        emphasis: 'bold',
+        displayOrder: 8,
+      },
+      {
+        id: 'e8d10-en',
+        speaker: 'salim',
+        text: 'Exactly! That is today\'s first question: how much data should we inspect before each update?',
+        emphasis: 'bold',
+        displayOrder: 9,
+      },
+    ],
+  },
+  {
+    id: 's8-en-divider-gd-variants',
+    type: 'divider',
+    order: 3,
+    style: 'chai-cup',
+    label: '1. Three Siblings of Gradient Descent',
+  },
+  {
+    id: 's8-en-table-halwai-analogies',
+    type: 'table',
+    order: 4,
+    caption: 'The caterer\'s three tasting strategies vs. Gradient Descent variants',
+    columns: ['Method', 'What the Chef Does', 'What ML Does Per Update'],
+    rows: [
+      ['Batch GD', 'Taste all 500 laddoos, then adjust sugar', 'Scan the entire dataset (all m examples) for 1 update'],
+      ['Stochastic GD (SGD)', 'Taste 1 random laddoo, adjust immediately', 'Update weights immediately using just 1 random example'],
+      ['Mini-Batch GD', 'Taste a tray of 32 laddoos, then adjust', 'Update using a small batch (k = 32, 64, 128 examples)'],
+    ],
+  },
+  {
+    id: 's8-en-formula-gd-variants',
+    type: 'formula',
+    order: 5,
+    title: "Salim's Blackboard: Spot the Difference",
+    formula: 'Batch: {θ}_j := {θ}_j − {α}·(1/{m})·Σ({h}({x}^(i))−{y}^(i)){x}_j^(i)  |  Mini-Batch: (1/{k})·Σ_1^k  |  SGD: single example {i}',
+    variables: [
+      { symbol: 'm', meaning: 'Full dataset size (Batch GD reads all m rows for a single step)' },
+      { symbol: 'k', meaning: 'Mini-batch size — typically 32, 64, 128, or 256' },
+      { symbol: '1 Epoch', meaning: 'One full pass over m examples (Batch = 1 update/epoch, SGD = m updates/epoch)' },
+    ],
+    stepByStepExplanation: [
+      'Batch GD averages the gradient over all m examples for a smooth, exact step.',
+      'Mini-Batch GD averages over k examples — giving both speed and GPU vectorization.',
+      'Stochastic GD (SGD) updates weights immediately after every single random example i.',
+    ],
+    allowCopy: true,
+  },
+  {
+    id: 's8-en-dialogue-dance-oscillation',
+    type: 'dialogue',
+    order: 6,
+    lines: [
+      {
+        id: 'e8d11-en',
+        speaker: 'shyam',
+        text: 'Batch is the most accurate one, right? It sees all the data before moving.',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d12-en',
+        speaker: 'salim',
+        text: 'Accurate and smooth, yes. Now imagine 10 million rows and 5,000 features! Scanning 10 million rows just for one tiny step — thousands of times!',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e8d13-en',
+        speaker: 'shyam',
+        text: 'The chef would fall asleep tasting 500 laddoos.',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      {
+        id: 'e8d14-en',
+        speaker: 'salim',
+        text: 'Meanwhile SGD is lightning fast — taste one, update! But every laddoo varies slightly. More sugar here, crunchier there. So the steps wobble left and right.',
+        emphasis: 'none',
+        displayOrder: 3,
+      },
+      {
+        id: 'e8d15-en',
+        speaker: 'shyam',
+        text: 'Just like your dancing at weddings.',
+        emphasis: 'none',
+        displayOrder: 4,
+      },
+      {
+        id: 'e8d16-en',
+        speaker: 'salim',
+        text: 'I am a great dancer!',
+        emphasis: 'none',
+        displayOrder: 5,
+      },
+      {
+        id: 'e8d17-en',
+        speaker: 'shyam',
+        text: 'You do not dance, Salim — you oscillate around the minimum.',
+        emphasis: 'bold',
+        displayOrder: 6,
+      },
+    ],
+  },
+  {
+    id: 's8-en-sim-gd-variants',
+    type: 'simulation',
+    order: 7,
+    preset: 'gd-variants',
+    title: 'Interactive Lab: Batch vs Mini-Batch vs Stochastic (Salim\'s Wedding Dance!)',
+    defaultLearningRate: 0.14,
+    maxSteps: 40,
+    caption:
+      'Switch between the 3 methods and press Play — watch Batch go straight down, Mini-Batch stay fast and steady, and SGD zig-zag!',
+  },
+  {
+    id: 's8-en-concept-gd-comparison',
+    type: 'concept',
+    order: 8,
+    anchorId: 'gd-variants-en',
+    conceptName: 'Batch vs Stochastic vs Mini-Batch GD',
+    simpleDefinition:
+      'All three use the exact same update equation — the only difference is how many examples they inspect before taking a step.',
+    technicalDefinition:
+      'Batch GD takes 1 exact step per epoch (O(m) per step). SGD takes m noisy steps per epoch and requires learning rate decay to settle at the minimum. Mini-Batch (k=32..256) reduces gradient variance while unlocking vectorized/GPU speed.',
+    realWorldExample:
+      'Bonus perk: on bumpy non-convex landscapes with local minima, SGD\'s noisy path helps bounce out of shallow traps! scikit-learn\'s SGDRegressor and SGDClassifier use this exact idea.',
+    relatedTerms: ['Epoch', 'Batch Size', 'Learning Rate Decay', 'Local Minima'],
+    bookmarkable: true,
+  },
+  {
+    id: 's8-en-table-gd-comparison',
+    type: 'table',
+    order: 9,
+    caption: 'Comparing all three Gradient Descent variants',
+    columns: ['Feature', 'Batch GD', 'Stochastic GD (SGD)', 'Mini-Batch GD'],
+    rows: [
+      ['Data per update', 'Full dataset (m)', '1 random example', 'k examples (32–256)'],
+      ['Speed per update', 'Slowest', 'Fastest', 'Fast + vectorized'],
+      ['Path behavior', 'Smooth, direct', 'Zig-zag, noisy', 'Slight wobble, controlled'],
+      ['Memory usage', 'Needs full dataset', 'Minimal', 'Low'],
+      ['On massive datasets', 'Impractical / Slow', 'Works (with α decay)', 'Industry Default ✅'],
+    ],
+  },
+  {
+    id: 's8-en-divider-dr-mehra',
+    type: 'divider',
+    order: 10,
+    style: 'scene-break',
+    label: '2. Multiple Features GD: Dr. Mehra\'s Numerical',
+  },
+  {
+    id: 's8-en-dialogue-dr-mehra',
+    type: 'dialogue',
+    order: 11,
+    lines: [
+      {
+        id: 'e8d18-en',
+        speaker: 'shyam',
+        text: 'Dr. Mehra is shouting from the courtyard — "Shyam, note down these three guests\' readings!"',
+        stageDirection: 'leaning over the rooftop railing',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d19-en',
+        speaker: 'salim',
+        text: 'Perfect! Today\'s multiple-feature numerical is served. Three guests, two features — BMI (x₁) and Diastolic BP (x₂) — and a health score target y.',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e8d20-en',
+        speaker: 'shyam',
+        text: 'Let\'s crunch it. Starting weights: θ₀ = 5, θ₁ = −0.03, θ₂ = −0.03, and α = 0.02.',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+    ],
+  },
+  {
+    id: 's8-en-table-dr-mehra-data',
+    type: 'table',
+    order: 12,
+    caption: 'Dr. Mehra\'s dataset (m = 3): Model h(x) = θ₀ + θ₁·BMI + θ₂·Diastolic',
+    columns: ['Guest', 'BMI (x₁)', 'Diastolic BP (x₂)', 'Health Score (y)', 'Predicted h(x)', 'Error (h − y)'],
+    rows: [
+      ['Aunt (Mausi)', '35', '80', '1.81', '5 − 1.05 − 2.40 = 1.55', '−0.26'],
+      ['Uncle (Chacha)', '25', '80', '1.22', '5 − 0.75 − 2.40 = 1.85', '+0.63'],
+      ['Uncle (Fufa ji)', '30', '100', '1.71', '5 − 0.90 − 3.00 = 1.10', '−0.61'],
+    ],
+    note: 'Initial cost J_old = (1 / 6) * [(-0.26)^2 + (0.63)^2 + (-0.61)^2] = (0.0676 + 0.3969 + 0.3721) / 6 ≈ 0.139.',
+  },
+  {
+    id: 's8-en-formula-mehra-numerical',
+    type: 'formula',
+    order: 13,
+    title: "Salim's Blackboard: Gradients & Simultaneous Update",
+    formula: '∂{J}/∂{θ}_0 = −0.08  |  ∂{J}/∂{θ}_1 = −3.883  |  ∂{J}/∂{θ}_2 = −10.467  ⟹  {θ}_new = [5.0016, 0.0477, 0.1793]',
+    variables: [
+      { symbol: 'dJ / dtheta_0', meaning: '(1/3) * (-0.26 + 0.63 - 0.61) = -0.24 / 3 = -0.08 (since x_0 = 1)' },
+      { symbol: 'dJ / dtheta_1', meaning: '(1/3) * [(-0.26)(35) + (0.63)(25) + (-0.61)(30)] = -11.65 / 3 = -3.883' },
+      { symbol: 'dJ / dtheta_2', meaning: '(1/3) * [(-0.26)(80) + (0.63)(80) + (-0.61)(100)] = -31.4 / 3 = -10.467' },
+    ],
+    stepByStepExplanation: [
+      'Each parameter θ_j\'s gradient multiplies each error by its corresponding feature x_j.',
+      'θ₀ update: 5 - 0.02 * (-0.08) = 5.0016.',
+      'θ₁ update: -0.03 - 0.02 * (-3.883) = -0.03 + 0.0777 = 0.0477.',
+      'θ₂ update: -0.03 - 0.02 * (-10.467) = -0.03 + 0.2093 = 0.1793.',
+    ],
+    allowCopy: true,
+  },
+  {
+    id: 's8-en-chart-gradient-explosion',
+    type: 'chart',
+    order: 14,
+    title: 'Effect of Unscaled Features: Gradient Magnitude |∂J / ∂θⱼ| per Parameter',
+    chartType: 'bar',
+    xAxisLabel: 'Parameter (Feature Scale)',
+    yAxisLabel: 'Gradient Magnitude',
+    dataPoints: [
+      { label: 'θ₀ (x₀ = 1)', values: { value: 0.08 } },
+      { label: 'θ₁ (BMI: 25–35)', values: { value: 3.883 } },
+      { label: 'θ₂ (BP: 80–100)', values: { value: 10.467 } },
+    ],
+    caption: 'Because BP ranges from 80–100, θ₂\'s gradient is 130× larger than θ₀\'s — so α = 0.02 launches θ₂ straight out of the bowl!',
+  },
+  {
+    id: 's8-en-confusion-mehra-explosion',
+    type: 'confusion',
+    order: 15,
+    misconception: 'Shyam checks his calculator in shock: "Cost was 0.139 before... after 1 step it is 209.2! What kind of descent goes UP 1,500×?!"',
+    clarification:
+      'That is not hiking down — that is jumping out of a helicopter! Because BP (80–100) is much larger than x₀ (1), θ₂\'s gradient (−10.47) is massive. At α = 0.02, the step overshoots right up the opposite wall. Two fixes from earlier episodes: (1) Scale your features (Episode 5) so BMI and BP share a similar range, or (2) shrink α down to 0.0001.',
+    relatedConceptRef: 'gd-variants-en',
+  },
+  {
+    id: 's8-en-table-alpha-mehra',
+    type: 'table',
+    order: 16,
+    caption: 'Cost J_new after 1 step on Dr. Mehra\'s data (J_old = 0.139)',
+    columns: ['Learning Rate (α)', 'Cost J_new after 1 step', 'Outcome'],
+    rows: [
+      ['0.02', '209.2', '💥 Diverged (1,500× higher!)'],
+      ['0.001', '0.54', '❌ Still increased'],
+      ['0.0001', '0.132', '✅ Decreased!'],
+    ],
+  },
+  {
+    id: 's8-en-exam-tip-check-cost',
+    type: 'examTip',
+    order: 17,
+    importance: 'high',
+    tip: 'Exam & Debugging Tip: Always recompute Cost J_new after a manual GD update. If J_new > J_old, either your learning rate α is too big or your features need scaling!',
+  },
+  {
+    id: 's8-en-banter-mummy-behosh',
+    type: 'banter',
+    order: 18,
+    speaker: 'shyam',
+    text: 'Dr. Mehra\'s readings literally made our ML model faint! Just don\'t tell Mom.',
+    reactionEmoji: '🩺',
+  },
+  {
+    id: 's8-en-divider-normal-equation',
+    type: 'divider',
+    order: 19,
+    style: 'chai-cup',
+    label: '3. Normal Equation: The Helicopter Shortcut',
+  },
+  {
+    id: 's8-en-dialogue-helicopter',
+    type: 'dialogue',
+    order: 20,
+    lines: [
+      {
+        id: 'e8d21-en',
+        speaker: 'shyam',
+        text: 'Taking steps, picking α, scaling features... all this hassle! Isn\'t there a direct shortcut for Linear Regression?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d22-en',
+        speaker: 'salim',
+        text: 'There is! The Helicopter — known as the Normal Equation (Closed-Form Solution). Zero steps, straight to the exact bottom using matrix algebra.',
+        conceptRef: 'normal-equation-en',
+        emphasis: 'bold',
+        displayOrder: 1,
+      },
+    ],
+  },
+  {
+    id: 's8-en-formula-normal-equation',
+    type: 'formula',
+    order: 21,
+    title: "Salim's Blackboard: The Normal Equation (Helicopter)",
+    formula: '{θ} = ({X}^T {X})^{-1} {X}^T {y}',
+    variables: [
+      { symbol: 'X', meaning: 'n × (d + 1) design matrix whose first column is all 1s (for intercept θ₀)' },
+      { symbol: 'y', meaning: 'n × 1 target vector' },
+      { symbol: 'X^T X', meaning: '(d + 1) × (d + 1) square matrix — inverting this is the expensive part' },
+    ],
+    stepByStepExplanation: [
+      'Write all predictions at once in matrix form: y_hat = X · θ.',
+      'Cost J(θ) = (1 / 2n) * (Xθ - y)^T (Xθ - y).',
+      'At the global minimum, the gradient is zero: dJ/dθ = 0 ⟹ X^T X θ = X^T y.',
+      'Multiply both sides by (X^T X)^(-1): θ = (X^T X)^(-1) X^T y. No α, no iterations!',
+    ],
+    allowCopy: true,
+  },
+  {
+    id: 's8-en-example-halwai-helpers',
+    type: 'example',
+    order: 22,
+    title: 'Caterer\'s Helpers: Years of Experience vs Laddoo Trays/Hour',
+    scenario:
+      'We have 4 helpers — Experience (x): [1, 2, 3, 4] years, Trays/hour (y): [3, 4, 6, 7]. Let\'s jump straight to the exact line using the Normal Equation.',
+    walkthroughMarkdown:
+      '1. **Design Matrix X** (column of 1s prepended): rows `[1,1], [1,2], [1,3], [1,4]` and `y = [3, 4, 6, 7]`.\n2. **XᵀX and Xᵀy:** `XᵀX = [[4, 10], [10, 30]]`, `Xᵀy = [20, 57]`.\n3. **2×2 Inverse:** `det = 4(30) − 10(10) = 20`. Thus `(XᵀX)⁻¹ = (1/20) · [[30, −10], [−10, 4]]`.\n4. **Solve θ:** `θ = (1/20) · [30(20) − 10(57), −10(20) + 4(57)] = (1/20) · [30, 28] = [1.5, 1.4]`!',
+    outcome:
+      'Model ready: ŷ = 1.5 + 1.4x. A helper with 5 years of experience will pack 1.5 + 1.4(5) = 8.5 trays per hour!',
+  },
+  {
+    id: 's8-en-chart-halwai-normal-eq',
+    type: 'chart',
+    order: 23,
+    title: 'Normal Equation Result: Helper Experience vs Laddoo Trays/Hour',
+    chartType: 'scatter',
+    xAxisLabel: 'Experience (Years)',
+    yAxisLabel: 'Trays / Hour',
+    dataPoints: [
+      { label: 'Helper 1 (1 yr)', values: { x: 1, y: 3 } },
+      { label: 'Helper 2 (2 yr)', values: { x: 2, y: 4 } },
+      { label: 'Helper 3 (3 yr)', values: { x: 3, y: 6 } },
+      { label: 'Helper 4 (4 yr)', values: { x: 4, y: 7 } },
+    ],
+    trendLine: { slope: 1.4, intercept: 1.5, label: 'ŷ = 1.5 + 1.4x' },
+    annotations: [{ x: 4, y: 7, label: 'Exact Normal Eq Fit' }],
+    caption: 'Without taking a single GD step, the Normal Equation returns the exact line θ₀ = 1.5, θ₁ = 1.4.',
+  },
+  {
+    id: 's8-en-dialogue-helicopter-cost',
+    type: 'dialogue',
+    order: 24,
+    lines: [
+      {
+        id: 'e8d23-en',
+        speaker: 'shyam',
+        text: 'If it is that easy, why did we torture ourselves with Gradient Descent? Why doesn\'t everyone take the helicopter?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d24-en',
+        speaker: 'salim',
+        text: 'Because helicopters get insanely expensive as features grow! X^T X is a (d+1)×(d+1) matrix, and inverting it costs roughly O(d^3).',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e8d25-en',
+        speaker: 'shyam',
+        text: 'So with 5,000 features, inverting a 5,001 × 5,001 matrix would burn through the entire wedding budget!',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+    ],
+  },
+  {
+    id: 's8-en-chart-normal-eq-cost',
+    type: 'chart',
+    order: 25,
+    title: 'The Helicopter Bill: O(d³) Compute Explosion as Features (d) Grow',
+    chartType: 'line',
+    xAxisLabel: 'Number of Features (d, in thousands)',
+    yAxisLabel: 'Relative Compute Cost',
+    dataPoints: [
+      { label: '1k', values: { featuresK: 1, cost: 1 } },
+      { label: '2k', values: { featuresK: 2, cost: 8 } },
+      { label: '4k', values: { featuresK: 4, cost: 64 } },
+      { label: '6k', values: { featuresK: 6, cost: 216 } },
+      { label: '8k', values: { featuresK: 8, cost: 512 } },
+      { label: '10k', values: { featuresK: 10, cost: 1000 } },
+    ],
+    caption: '10× more features means 1,000× more compute for Normal Equation! Rule of thumb: switch to Gradient Descent when d > 10,000.',
+  },
+  {
+    id: 's8-en-concept-normal-equation',
+    type: 'concept',
+    order: 26,
+    anchorId: 'normal-equation-en',
+    conceptName: 'Normal Equation vs Gradient Descent',
+    simpleDefinition:
+      'The Normal Equation finds exact optimal θ in one shot, while Gradient Descent walks toward it iteratively.',
+    technicalDefinition:
+      'θ = (X^T X)^(-1) X^T y needs no learning rate or feature scaling, but matrix inversion costs O(d^3). If X^T X is singular (non-invertible), use pseudo-inverse (np.linalg.pinv) or drop redundant features / add regularization.',
+    realWorldExample:
+      'When is X^T X non-invertible? Two cases: (1) Redundant features (e.g., flat size in both sq ft and sq meters), or (2) More features than rows (d > n). Also, Normal Equation does not work for Logistic Regression or Neural Networks — only GD works there!',
+    relatedTerms: ['Closed-Form Solution', 'Matrix Inverse', 'Pseudo-Inverse', 'O(d³)'],
+    bookmarkable: true,
+  },
+  {
+    id: 's8-en-table-gd-vs-normal',
+    type: 'table',
+    order: 27,
+    caption: 'Gradient Descent vs. Normal Equation: Which to Use?',
+    columns: ['Aspect', 'Gradient Descent', 'Normal Equation'],
+    rows: [
+      ['Learning rate α', 'Must choose and tune', 'Not needed'],
+      ['Iterations', 'Many steps', '1 direct calculation'],
+      ['Feature scaling', 'Essential', 'Not needed'],
+      ['Many features (d > 10,000)', 'Scales well ✅', 'Too slow (~O(d³)) ❌'],
+      ['Other ML/DL models', 'Works everywhere ✅', 'Only Linear Regression ❌'],
+    ],
+  },
+  {
+    id: 's8-en-divider-assumptions',
+    type: 'divider',
+    order: 28,
+    style: 'scene-break',
+    label: '4. Assumptions of Linear Regression',
+  },
+  {
+    id: 's8-en-dialogue-assumptions',
+    type: 'dialogue',
+    order: 29,
+    lines: [
+      {
+        id: 'e8d26-en',
+        speaker: 'shyam',
+        text: 'One question — can we blindly slap this straight-line model onto any dataset?',
+        emphasis: 'none',
+        displayOrder: 0,
+      },
+      {
+        id: 'e8d27-en',
+        speaker: 'salim',
+        text: 'Nope. Linear Regression has 6 conditions — just like Mom\'s wedding rules: "You may dance, but respectfully."',
+        emphasis: 'none',
+        displayOrder: 1,
+      },
+      {
+        id: 'e8d28-en',
+        speaker: 'shyam',
+        text: 'That rule was specifically written for you.',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+    ],
+  },
+  {
+    id: 's8-en-table-assumptions',
+    type: 'table',
+    order: 30,
+    caption: 'The 6 Core Assumptions of Linear Regression (and how to verify them)',
+    columns: ['#', 'Assumption', 'Meaning', 'How to Check'],
+    rows: [
+      ['1', 'Linearity', 'Relationship between x and y is roughly linear', 'Scatter plot / Pair plot'],
+      ['2', 'Normality of Residuals', 'Residuals follow a bell curve (Normal distribution)', 'Histogram, Q-Q plot'],
+      ['3', 'No Multicollinearity', 'Features are not heavily correlated with each other', 'Heatmap, VIF (< 5 ideal)'],
+      ['4', 'Zero Mean Residuals', 'Model errors are not systematically biased one way', 'mean(residuals) ≈ 0'],
+      ['5', 'No Autocorrelation', 'One residual does not depend on the next (time series!)', 'Durbin-Watson test (≈ 2 best)'],
+      ['6', 'Homoscedasticity', 'Spread of residuals stays roughly constant across x', 'Residual vs Predicted plot'],
+    ],
+    note: 'Durbin-Watson (0 to 4): ≈ 2 means no autocorrelation ✅ | < 2 means positive | > 2 means negative autocorrelation.',
+  },
+  {
+    id: 's8-en-example-multicollinearity',
+    type: 'example',
+    order: 31,
+    title: 'Multicollinearity: Height, Weight, and BMI Tell the Same Story!',
+    scenario:
+      'Suppose your model includes three features: Height, Weight, and BMI. What goes wrong?',
+    walkthroughMarkdown:
+      'Since `BMI = Weight / Height²`, these features carry redundant, overlapping information. The model gets confused about which feature actually drives y, causing weights to swing wildly (high **VIF**).',
+    outcome:
+      'Just like three uncles at a wedding giving three conflicting versions of the same advice! Fix: drop redundant features or add Regularization (Episode 9!).',
+  },
+  {
+    id: 's8-en-summary-episode-8',
+    type: 'summary',
+    order: 32,
+    title: 'What Salim Taught Shyam Today',
+    points: [
+      'Batch GD uses all m examples per step — smooth, but too slow on huge datasets.',
+      'Stochastic GD (SGD) updates on 1 random example — fast, but noisy (the wedding dance!).',
+      'Mini-Batch GD uses k examples (32–256) — the industry standard balancing speed and stability.',
+      'With multiple features, unscaled ranges + large α can explode Cost in a single step (Dr. Mehra\'s case!).',
+      'Normal Equation θ = (X^T X)^(-1) X^T y solves directly without α or iterations, but costs O(d³).',
+      'If X^T X is non-invertible, use pseudo-inverse (pinv) or remove redundant features.',
+      '6 Assumptions: Linearity, Normal residuals, No multicollinearity (VIF), Mean ≈ 0, No autocorrelation (DW ≈ 2), Homoscedasticity.',
+    ],
+  },
+  {
+    id: 's8-en-quiz-chai-break',
+    type: 'quiz',
+    order: 33,
+    title: 'Chai Break Quiz ☕',
+    questions: [
+      {
+        id: 's8q1-en',
+        questionType: 'multiple-choice',
+        prompt: 'You have 50 million rows of training data. Which Gradient Descent variant is the best choice?',
+        options: [
+          { id: 'a', text: 'Batch GD' },
+          { id: 'b', text: 'Mini-Batch GD' },
+          { id: 'c', text: 'Normal Equation' },
+          { id: 'd', text: 'Pure Stochastic GD without decay' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'Mini-Batch GD (e.g., k=64 or 128) unlocks vectorized speed and smooth convergence on 50M rows — the industry default.',
+      },
+      {
+        id: 's8q2-en',
+        questionType: 'multiple-choice',
+        prompt: 'Given X^T X = [[2, 4], [4, 10]] and X^T y = [6, 16]^T, what does the Normal Equation yield for θ = [θ₀, θ₁]?',
+        options: [
+          { id: 'a', text: '[1, 2]' },
+          { id: 'b', text: '[-1, 2]' },
+          { id: 'c', text: '[2, -1]' },
+          { id: 'd', text: '[3, 1]' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'det = 2(10) - 4(4) = 4. Inverse = (1/4)[[10, -4], [-4, 2]]. Multiplying by [6, 16] gives (1/4)[60 - 64, -24 + 32] = (1/4)[-4, 8] = [-1, 2].',
+      },
+      {
+        id: 's8q3-en',
+        questionType: 'multiple-choice',
+        prompt: 'Your dataset has 10,000 features. Should you pick Normal Equation or Gradient Descent?',
+        options: [
+          { id: 'a', text: 'Normal Equation (since it needs no α)' },
+          { id: 'b', text: 'Gradient Descent (inverting a 10,001 × 10,001 matrix costs O(d³))' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'At 10,000 features, O(d³) matrix inversion becomes prohibitively slow and memory-heavy; Mini-Batch Gradient Descent is far faster.',
+      },
+      {
+        id: 's8q4-en',
+        questionType: 'multiple-choice',
+        prompt: 'A Durbin-Watson test on your residuals returns 0.6. What does this indicate?',
+        options: [
+          { id: 'a', text: 'No autocorrelation (everything is fine)' },
+          { id: 'b', text: 'Positive autocorrelation (residuals depend on previous residuals)' },
+          { id: 'c', text: 'Negative autocorrelation' },
+          { id: 'd', text: 'Zero mean error' },
+        ],
+        correctOptionId: 'b',
+        explanation: 'Durbin-Watson ≈ 2 means no autocorrelation. A value of 0.6 is far below 2, indicating strong positive autocorrelation (common in time series).',
+      },
+    ],
+  },
+  {
+    id: 's8-en-homework-episode-8',
+    type: 'homework',
+    order: 34,
+    dueLabel: 'Before next Sunday evening',
+    difficulty: 'medium',
+    tasks: [
+      'Imagine you are the wedding caterer with 1,000 laddoos. Would you choose Batch, Stochastic, or Mini-Batch tasting — and what batch size k?',
+      'Drop your answer and reasoning in the comments — Salim promises 1 laddoo to the funniest explanation (if any are left!). 😄',
+    ],
+  },
+  {
+    id: 's8-en-dialogue-teaser',
+    type: 'dialogue',
+    order: 35,
+    lines: [
+      { id: 'e8d29-en', speaker: 'shyam', text: 'Next week is my turn to teach. Straight after the wedding!', emphasis: 'none', displayOrder: 0 },
+      { id: 'e8d30-en', speaker: 'salim', text: 'What is the topic?', emphasis: 'none', displayOrder: 1 },
+      {
+        id: 'e8d31-en',
+        speaker: 'shyam',
+        text: 'Remember Chintu? Our neighborhood topper who memorized every single past exam paper word-for-word in 10th grade?',
+        emphasis: 'none',
+        displayOrder: 2,
+      },
+      { id: 'e8d32-en', speaker: 'salim', text: 'Oh yeah! And when a brand-new question paper showed up...', emphasis: 'none', displayOrder: 3 },
+      {
+        id: 'e8d33-en',
+        speaker: 'shyam',
+        text: '...he flunked! Next Sunday is that exact story: Overfitting, Underfitting, and Regularization — Ridge & Lasso.',
+        emphasis: 'bold',
+        displayOrder: 4,
+      },
+      { id: 'e8d34-en', speaker: 'salim', text: 'Wait, what does Chintu do these days?', emphasis: 'none', displayOrder: 5 },
+      { id: 'e8d35-en', speaker: 'shyam', text: 'He is a property dealer with Gupta ji. Memorized every flat\'s price!', emphasis: 'none', displayOrder: 6 },
+      { id: 'e8d36-en', speaker: 'salim', text: 'No wonder both of them price every new flat by "vibe"!', emphasis: 'none', displayOrder: 7 },
+    ],
+  },
+  {
+    id: 's8-en-teaser-next-episode',
+    type: 'teaser',
+    order: 36,
+    nextEpisodeTitle: 'The Cramming Model: Overfitting and Regularization',
+    nextEpisodeSlug: toSlug('Ratta Maar Model Overfitting Aur Regularization'),
+    teaserText:
+      'Next Sunday: Shyam explains Overfitting vs Underfitting, Bias-Variance Tradeoff, and Ridge & Lasso Regularization — starring Chintu the Topper!',
+  },
+];
+
 async function seed(): Promise<void> {
   const parsed = contentBlocksSchema.safeParse(contentBlocks);
   if (!parsed.success) {
@@ -5417,6 +6806,20 @@ async function seed(): Promise<void> {
   if (!parsedEpisode7En.success) {
     console.error('Episode 7 (English) seed content blocks failed validation:');
     console.error(parsedEpisode7En.error.format());
+    process.exit(1);
+  }
+
+  const parsedEpisode8 = contentBlocksSchema.safeParse(episode8ContentBlocks);
+  if (!parsedEpisode8.success) {
+    console.error('Episode 8 seed content blocks failed validation:');
+    console.error(parsedEpisode8.error.format());
+    process.exit(1);
+  }
+
+  const parsedEpisode8En = contentBlocksSchema.safeParse(episode8ContentBlocksEn);
+  if (!parsedEpisode8En.success) {
+    console.error('Episode 8 (English) seed content blocks failed validation:');
+    console.error(parsedEpisode8En.error.format());
     process.exit(1);
   }
 
@@ -5819,6 +7222,64 @@ async function seed(): Promise<void> {
     { upsert: true, returnDocument: 'after' },
   );
 
+  const episode8Slug = toSlug('Pahaad Utarne Ke Teen Tareeke Aur Ek Helicopter');
+  const readingTime8 = calculateReadingTime(parsedEpisode8.data);
+
+  await db.collection<Omit<EpisodeDocument, '_id'>>(COLLECTIONS.EPISODES).findOneAndUpdate(
+    { slug: episode8Slug },
+    {
+      $set: {
+        seriesId,
+        moduleId: module3Id,
+        seriesSlug,
+        seriesTitle: series.title,
+        moduleSlug: module3Slug,
+        moduleTitle: module3Doc.title,
+        title: 'Pahaad Utarne ke Teen Tareeke, aur Ek Helicopter',
+        titleEn: 'Three Ways Down the Mountain, and a Helicopter',
+        subtitle:
+          'Sunday Session #08: Batch, Stochastic & Mini-Batch GD, Dr. Mehra ka multiple-feature numerical, Normal Equation aur Linear Regression ke assumptions',
+        subtitleEn:
+          'Sunday Session #08: Batch, Stochastic & Mini-Batch GD, Dr. Mehra\'s multi-feature numerical, the Normal Equation, and Linear Regression assumptions',
+        episodeNumber: 8,
+        teacherCharacter: 'salim',
+        studentCharacter: 'shyam',
+        excerpt:
+          'Shaadi ki chhat par halwai ke laddoo chakhte hue, Salim batata hai Batch vs Mini-Batch vs Stochastic GD, Dr. Mehra ke BP readings par multiple-feature GD, aur Normal Equation ka seedha helicopter!',
+        excerptEn:
+          'Over wedding laddoos on the rooftop, Salim breaks down Batch vs Mini-Batch vs Stochastic GD, Dr. Mehra\'s multi-feature GD numerical, and the Normal Equation helicopter shortcut!',
+        location: 'Shyam ke ghar ki chhat, Bhaiya ki shaadi se teen din pehle',
+        // 11:00 AM IST on Sunday 2026-03-29.
+        sessionDate: new Date('2026-03-29T05:30:00.000Z'),
+        readingTime: readingTime8,
+        contentBlocks: parsedEpisode8.data,
+        contentBlocksEn: parsedEpisode8En.data,
+        tags: [
+          'machine-learning',
+          'gradient-descent',
+          'mini-batch-gd',
+          'normal-equation',
+          'linear-regression',
+        ],
+        concepts: ['gd-variants', 'normal-equation'],
+        status: 'published',
+        publishedAt: new Date('2026-03-29T05:30:00.000Z'),
+        featured: true,
+        seo: {
+          metaTitle: 'Pahaad Utarne ke Teen Tareeke, aur Ek Helicopter',
+          metaDescription:
+            'Salim aur Shyam samjhate hain Batch, Stochastic aur Mini-Batch Gradient Descent, multiple-feature GD numerical, Normal Equation aur Linear Regression ke assumptions.',
+          noIndex: false,
+        },
+        createdBy: SEED_ACTOR,
+        updatedBy: SEED_ACTOR,
+      },
+      $setOnInsert: { createdAt: now, revision: 1 },
+      $currentDate: { updatedAt: true },
+    },
+    { upsert: true, returnDocument: 'after' },
+  );
+
   console.warn('Seed complete:');
   console.warn(`  series:    /series/${seriesSlug}`);
   console.warn(`  module 2:  /series/${seriesSlug}/module/${moduleSlug}`);
@@ -5830,6 +7291,7 @@ async function seed(): Promise<void> {
   console.warn(`  episode 5: /episodes/${episode5Slug}`);
   console.warn(`  episode 6: /episodes/${episode6Slug}`);
   console.warn(`  episode 7: /episodes/${episode7Slug}`);
+  console.warn(`  episode 8: /episodes/${episode8Slug}`);
 }
 
 seed()

@@ -176,6 +176,21 @@ describe('simulation block validation', () => {
     expect(result.success).toBe(true);
   });
 
+  it('accepts gd-variants simulation preset', () => {
+    const result = parseContentBlocks([
+      {
+        id: 'sim-3',
+        type: 'simulation',
+        order: 0,
+        preset: 'gd-variants',
+        title: 'Batch vs Mini-Batch vs SGD',
+        defaultLearningRate: 0.14,
+        maxSteps: 40,
+      },
+    ]);
+    expect(result.success).toBe(true);
+  });
+
   it('rejects maxSteps above upper bound (100)', () => {
     const result = parseContentBlocks([
       {

@@ -603,6 +603,7 @@ export default function BlockFieldsEditor({
           >
             <MenuItem value="gradient-descent">Gradient Descent & Cost Bowl</MenuItem>
             <MenuItem value="outlier-impact">Outlier Impact (MSE vs MAE vs RMSE)</MenuItem>
+            <MenuItem value="gd-variants">Batch vs Mini-Batch vs Stochastic GD</MenuItem>
           </TextField>
           <TextField
             label="Caption"
